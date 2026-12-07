@@ -141,6 +141,15 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        .mockup-lang-button {
+            color: #414942;
+        }
+        .mockup-lang-button.is-active {
+            background: #316342;
+            color: #fff;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
         /* Smooth View Transitions */
         .app-view {
             animation: fadeInView 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -193,6 +202,17 @@
                     <i class="fa-solid fa-medal text-[12px] text-[#1e5031]"></i>
                     <span class="hidden sm:inline">Rekap</span>
                 </button>
+
+                <div role="group" aria-label="Pilih bahasa" class="inline-flex items-center gap-0.5 rounded-xl border border-[#c1c9bf] bg-white p-0.5 shrink-0">
+                    <button type="button" data-lang-option="id" aria-label="Bahasa Indonesia" aria-pressed="true"
+                            class="mockup-lang-button is-active min-w-6 px-1.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold transition">
+                        ID
+                    </button>
+                    <button type="button" data-lang-option="en" aria-label="English" aria-pressed="false"
+                            class="mockup-lang-button min-w-6 px-1.5 py-1.5 rounded-lg text-[10px] sm:text-xs font-bold transition">
+                        EN
+                    </button>
+                </div>
 
                 <a href="../index.html#pricing"
                    class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-[#316342] hover:bg-[#1e5031] text-xs font-bold text-white transition shadow-sm whitespace-nowrap"
@@ -1532,6 +1552,605 @@
     </div>
 
     <script>
+        const MOCKUP_TRANSLATIONS = {
+            'Simulator Interaktif - LifeSync: Daily Habit Tracker and Assistance': 'Interactive Simulator - LifeSync: Daily Habit Tracker and Assistance',
+            'LifeSync - Beranda': 'LifeSync - Home',
+            'Kembali ke Beranda Utama': 'Back to Main Home',
+            'Kembali ke Beranda': 'Back to Home',
+            'Beranda': 'Home',
+            'Mulai Ulang Simulasi': 'Restart Simulation',
+            'Mulai Ulang': 'Restart',
+            'Rekap Hari Ini': "Today's Summary",
+            'Rekap': 'Summary',
+            'Mulai Gratis LifeSync': 'Get LifeSync for Free',
+            'Mulai Gratis': 'Get Started for Free',
+            'Kelola Rutinitas Harian Jadi Lebih Mudah Bareng': 'Make Your Daily Routine Easier with',
+            'Cobain langsung tombol, to-do list, dan fiturnya di sini. Tanpa install aplikasi, kamu bisa rasakan gimana LifeSync bikin kebiasaan, jadwal, keuangan, dan nutrisi harianmu jadi lebih rapi.': 'Try the buttons, to-do list, and features right here. No installation needed—see how LifeSync helps organize your habits, schedule, finances, and daily nutrition.',
+            '1. Tampilan Awal': '1. Welcome Screen',
+            '2. Kenalan Fitur': '2. Explore Features',
+            '3. Login & Tamu': '3. Sign In & Guest',
+            '4. Beranda': '4. Home',
+            '5. Planner': '5. Planner',
+            '6. Catatan': '6. Notes',
+            '7. Keuangan': '7. Finance',
+            '8. Nutrisi & AI Scan': '8. Nutrition & AI Scan',
+            '9. Memento': '9. Memento',
+            '10. Profil': '10. Profile',
+            'Memuat kebiasaan harianmu...': 'Loading your daily habits...',
+            'Lanjut': 'Next',
+            'Kembali': 'Back',
+            'Lewati': 'Skip',
+            'Bangun Kebiasaan Lebih Baik': 'Build Better Habits',
+            'Bangun rutinitas positif dan pantau kebiasaan harianmu dengan lebih mudah.': 'Build positive routines and track your daily habits with ease.',
+            'Atur Aktivitas Harianmu': 'Organize Your Daily Activities',
+            'Kelola aktivitas, planner, keuangan, dan berbagai kebutuhan harian dalam satu aplikasi.': 'Manage activities, plans, finances, and daily needs in one app.',
+            'Kenali Dirimu Lebih Baik': 'Get to Know Yourself Better',
+            'Pantau nutrisi, simpan momen berharga, dan dapatkan bantuan dari LifeSync AI.': 'Track nutrition, save meaningful moments, and get help from LifeSync AI.',
+            'Selamat Datang Kembali': 'Welcome Back',
+            'Kelola aktivitas dan keseharianmu bersama LifeSync.': 'Manage your activities and daily life with LifeSync.',
+            'Nama Lengkap': 'Full Name',
+            'Nama lengkap kamu': 'Your full name',
+            'Email': 'Email',
+            'Password': 'Password',
+            'Masukkan password akun': 'Enter your account password',
+            'Lupa Password?': 'Forgot Password?',
+            'Masuk': 'Sign In',
+            'Lanjut sebagai Tamu': 'Continue as Guest',
+            'Belum punya akun?': "Don't have an account?",
+            'Sudah punya akun?': 'Already have an account?',
+            'Buat Akun LifeSync': 'Create a LifeSync Account',
+            'Mulai kebiasaan baikmu hari ini': 'Start building good habits today',
+            'Daftar Sekarang': 'Sign Up',
+            'Daftar': 'Register',
+            'Mulai Sekarang': 'Get Started',
+            'Selamat pagi, Megah 👋': 'Good morning, Megah 👋',
+            'Mari jalani hari yang lebih teratur.': "Let's make today more organized.",
+            'Progress Hari Ini': "Today's Progress",
+            'Target': 'Goal',
+            '3 dari 5 habit selesai': '3 of 5 habits completed',
+            'Sedikit demi sedikit tetap berarti. Lanjutkan habit berikutnya.': 'Every small step counts. Keep going with your next habit.',
+            'Produktivitas': 'Productivity',
+            'To-do & kalender': 'To-do & calendar',
+            'Tulis ide & jurnal': 'Write ideas & journal',
+            'Minggu Ini': 'This Week',
+            '5 hari beruntun': '5-day streak',
+            'Sen': 'Mon',
+            'Sel': 'Tue',
+            'Rab': 'Wed',
+            'Kam': 'Thu',
+            'Jum': 'Fri',
+            'Sab': 'Sat',
+            'Min': 'Sun',
+            'Insight Hari Ini': "Today's Insight",
+            'Lokal': 'Local',
+            'Kamu biasanya paling produktif di pagi hari. Selesaikan tugas utama sebelum siang supaya sore dan malam bisa lebih santai.': 'You are usually most productive in the morning. Finish your main task before noon so you can take it easy later.',
+            'Keseharian': 'Daily Life',
+            'Lihat Semua': 'See All',
+            'Jadwal & To-Do': 'Schedule & To-Do',
+            'Catat tugas penting hari ini': "Keep track of today's important tasks",
+            'Tugas Baru': 'New Task',
+            'Oktober 2026': 'October 2026',
+            'Hari Ini': 'Today',
+            '3 dari 4 tugas selesai': '3 of 4 tasks completed',
+            'Semua (': 'All (',
+            'Belum Selesai (': 'In Progress (',
+            'Selesai (': 'Completed (',
+            'Tulis ide, daftar, dan jurnal harianmu.': 'Write your ideas, lists, and daily journal.',
+            'Tulis Catatan': 'Write a Note',
+            'Semua': 'All',
+            'Ide': 'Ideas',
+            'Rutinitas': 'Routines',
+            'Jurnal': 'Journal',
+            'Keuangan': 'Finance',
+            'Pantau pemasukan dan pengeluaranmu': 'Track your income and expenses',
+            '‹ Okt 2026 ›': '‹ Oct 2026 ›',
+            'Pemasukan': 'Income',
+            'Pengeluaran': 'Expenses',
+            'Ringkasan Keuangan': 'Financial Summary',
+            'Lihat Detail': 'View Details',
+            'Harian': 'Daily',
+            'Mingguan': 'Weekly',
+            'Bulanan': 'Monthly',
+            'Minggu 1': 'Week 1',
+            'Minggu 2': 'Week 2',
+            'Minggu 3': 'Week 3',
+            'Minggu 4': 'Week 4',
+            'Kategori Pengeluaran': 'Expense Categories',
+            'Makan & Minum': 'Food & Drinks',
+            'Transportasi': 'Transportation',
+            'Belanja': 'Shopping',
+            'Lainnya': 'Other',
+            'Transaksi Terkini': 'Recent Transactions',
+            'Tambah': 'Add',
+            'Pantau Nutrisi & Makanan': 'Track Nutrition & Meals',
+            'Hitung kalori dan asupan makanan harian tanpa ribet': 'Easily track calories and daily food intake',
+            'Scan Makanan': 'Meal Scan',
+            'Kalori Hari Ini': "Today's Calories",
+            '62% dari target harian • Porsi makan cukup seimbang': '62% of your daily goal • A well-balanced meal plan',
+            'Asupan Nutrisi': 'Nutrient Intake',
+            'Protein': 'Protein',
+            'Karbohidrat': 'Carbohydrates',
+            'Lemak': 'Fat',
+            'Air Minum': 'Water',
+            '5 / 8 gelas': '5 / 8 glasses',
+            '520 kkal • 28g Protein • Hasil AI Scan': '520 kcal • 28g Protein • AI Scan Result',
+            'Ganti': 'Change',
+            'Kenangan yang tersimpan dalam perjalananmu': 'Memories saved along your journey',
+            'Peta Jejak Momen': 'Memory Map',
+            'Pulau Batam': 'Batam Island',
+            'Fokuskan Peta': 'Focus Map',
+            '34 Momen Tersimpan': '34 Memories Saved',
+            '12 Lokasi Berbeda di Kepulauan Riau': '12 Locations Across the Riau Islands',
+            'Kenangan Terbaru': 'Recent Memories',
+            'Diurutkan berdasarkan waktu kunjungan': 'Sorted by visit date',
+            'Album Rekomendasi': 'Recommended Albums',
+            'Akhir Pekan': 'Weekend',
+            '12 momen': '12 memories',
+            'Kuliner Batam': 'Batam Cuisine',
+            '8 momen': '8 memories',
+            'Sunset Nongsa': 'Nongsa Sunset',
+            '6 momen': '6 memories',
+            'Profil': 'Profile',
+            'Megah Pratama': 'Megah Pratama',
+            'Ubah': 'Edit',
+            'Hari Beruntun': 'Day Streak',
+            'Aktivitas Selesai': 'Activities Completed',
+            'Okt 2026': 'Oct 2026',
+            'Bergabung': 'Joined',
+            'Akun': 'Account',
+            'Kelola Profil': 'Manage Profile',
+            'Foto, nama, dan password': 'Photo, name, and password',
+            'Perangkat Login': 'Logged-in Devices',
+            'Lihat & keluarkan sesi di perangkat lain': 'View and sign out of sessions on other devices',
+            'Sinkronkan Sekarang': 'Sync Now',
+            'Data otomatis tersimpan di cloud': 'Data is automatically saved to the cloud',
+            'Preferensi': 'Preferences',
+            'Notifikasi': 'Notifications',
+            'Pengingat kebiasaan harian': 'Daily habit reminders',
+            'Bantuan': 'Help',
+            'FAQ': 'FAQ',
+            'Pertanyaan yang sering diajukan': 'Frequently asked questions',
+            'Hubungi Kami': 'Contact Us',
+            'Tentang Aplikasi': 'About the App',
+            'Informasi versi & aplikasi': 'Version and app information',
+            'Keluar': 'Sign Out',
+            'Navigasi showcase aplikasi': 'App showcase navigation',
+            'Nutrisi': 'Nutrition',
+            'Ringkasan Hari Ini': "Today's Summary",
+            'Pantau kebiasaan, to-do list, dan keuangan harianmu': 'Track your habits, to-do list, and daily finances',
+            'Kebiasaan': 'Habits',
+            '60% target selesai': '60% of goals completed',
+            'Tugas berjalan lancar': 'Tasks are on track',
+            'Sisa Saldo': 'Remaining Balance',
+            'Surplus • Saldo Aman': 'Surplus • Balance Healthy',
+            'Nutrisi & Hidrasi': 'Nutrition & Hydration',
+            'Air: 5 dari 8 gelas': 'Water: 5 of 8 glasses',
+            'Lihat Rekap Lengkap Hari Ini': "View Today's Full Summary",
+            'Coba Interaksi Cepat': 'Try Quick Actions',
+            'Klik tombol di bawah buat lihat simulasi langsung di layar HP sebelah kiri:': 'Click a button below to try the simulation on the phone screen to the left:',
+            'Minum 1 Gelas Air': 'Drink 1 Glass of Water',
+            'Tambah catatan minum air': 'Log a glass of water',
+            'Coba AI Scan Makanan': 'Try AI Meal Scan',
+            'Simulasi hitung kalori makanan': 'Simulate meal calorie tracking',
+            'Buka form catatan cepat': 'Open quick note form',
+            'Selesaikan Semua (100%)': 'Complete All (100%)',
+            'Simulasi semua target selesai': 'Simulate completing all goals',
+            'Mengapa Memilih LifeSync?': 'Why Choose LifeSync?',
+            '100% Bebas Iklan & Pelacak': '100% Ad & Tracker Free',
+            'Data pribadi, to-do list, dan catatan keuangan kamu aman, tanpa dijual ke pengiklan.': 'Your personal data, to-do list, and financial notes stay private and are never sold to advertisers.',
+            'Bekerja Lancar Saat Offline': 'Works Seamlessly Offline',
+            'Lagi di pesawat, perjalanan, atau tempat susah sinyal? Semua fitur tetap bisa dipakai dan otomatis di-backup saat online lagi.': 'On a flight, traveling, or somewhere with no signal? Keep using every feature; your data backs up automatically when you are online again.',
+            'Desain Simpel & Nyaman': 'Simple, Comfortable Design',
+            'Nggak ada notifikasi berisik yang bikin stres. LifeSync dirancang biar kamu bisa atur rutinitas harian dengan lebih tenang.': 'No noisy notifications to add stress. LifeSync helps you organize your daily routine with more peace of mind.',
+            'Download LifeSync Sekarang • Gratis': 'Download LifeSync Now • Free',
+            'Pilar Fitur': 'Core Features',
+            'Pilihan Akses': 'Access Options',
+            'Kontak': 'Contact',
+            '© 2026 LifeSync. Seluruh hak cipta dilindungi undang-undang.': '© 2026 LifeSync. All rights reserved.',
+            'Penyimpanan Lokal • Bebas Iklan • Privasi Terjaga': 'Local Storage • Ad-Free • Privacy Protected',
+            'Batam, Kepulauan Riau, Indonesia': 'Batam, Riau Islands, Indonesia',
+            'Tambah Tugas Baru': 'Add a New Task',
+            'Apa tugas yang mau kamu kerjakan?': 'What task would you like to work on?',
+            'Prioritas': 'Priority',
+            'Penting': 'Important',
+            'Normal': 'Normal',
+            'Santai': 'Relaxed',
+            'Jam / Waktu': 'Time',
+            'Batal': 'Cancel',
+            'Simpan Tugas': 'Save Task',
+            'Tambah Kebiasaan Positif': 'Add a Positive Habit',
+            'Nama Kebiasaan': 'Habit Name',
+            'Waktu / Target': 'Time / Goal',
+            'Tambahkan': 'Add Habit',
+            'Catat Transaksi': 'Record Transaction',
+            'Catatan / Keperluan': 'Description / Purpose',
+            'Nominal (Rp)': 'Amount (Rp)',
+            'Simpan Transaksi': 'Save Transaction',
+            'Tersimpan di Perangkat': 'Saved on Device',
+            'Kategori:': 'Category:',
+            'Tutup': 'Close',
+            'Scan Makanan dengan AI': 'Scan Food with AI',
+            'Kamera Mendeteksi Makanan': 'Camera Detecting Food',
+            'Arahkan kamera ke makanan kamu': 'Point the camera at your food',
+            'Pilih contoh makanan untuk simulasi:': 'Choose a sample meal for the simulation:',
+            '520 kkal • 28g Protein • Seimbang': '520 kcal • 28g Protein • Balanced',
+            'Pilih Menu Ini →': 'Choose This Meal →',
+            'Gado-gado Lontong Telur': 'Gado-gado with Rice Cake & Egg',
+            '380 kkal • 16g Protein • Serat Tinggi': '380 kcal • 16g Protein • High in Fiber',
+            'Salad Buah & Granola Segar': 'Fresh Fruit & Granola Salad',
+            '210 kkal • Vitamin Alami': '210 kcal • Natural Vitamins',
+            'Jembatan Barelang': 'Barelang Bridge',
+            'Menikmati sore di jembatan ikonik Batam bersama sahabat sambil mengabadikan foto matahari tenggelam.': 'Enjoying the sunset with a friend at Batam’s iconic bridge and capturing the moment.',
+            '8 Foto • Ikon Batam': '8 Photos • Batam Landmark',
+            'Kenangan Abadi': 'Lasting Memories',
+            'Gambaran progres harian kamu': 'An overview of your daily progress',
+            'Kerja Bagus Hari Ini,': 'Great Work Today,',
+            'Kamu berhasil selesaikan aktivitas harian dengan seimbang. To-do list beres tepat waktu, dan pengeluaran tetap terkontrol dengan baik.': 'You balanced your daily activities well. Your to-do list was completed on time, and your spending stayed under control.',
+            'Kebiasaan Selesai': 'Habits Completed',
+            '3 / 5 Target': '3 / 5 Goals',
+            'Tugas Selesai': 'Tasks Completed',
+            '3 / 4 Tugas': '3 / 4 Tasks',
+            'Nutrisi Hari Ini': "Today's Nutrition",
+            '4 Catatan Tersimpan': '4 Notes Saved',
+            'Ide & catatan harian': 'Ideas & daily notes',
+            'Foto & cerita perjalanan': 'Photos & travel stories',
+            'Mode Privasi': 'Privacy Mode',
+            'Data tersimpan aman di perangkat kamu': 'Your data is securely stored on your device',
+            'Aman & Privat': 'Safe & Private',
+            'Mulai Atur Hari Lebih Rapi • Download Gratis': 'Organize Your Day • Download for Free',
+            'Kembali ke Simulator': 'Back to Simulator',
+            'Minum Air Putih': 'Drink Water',
+            '4 / 8 gelas • Sedang Berjalan': '4 / 8 glasses • In Progress',
+            '10 menit • Selesai pagi tadi': '10 minutes • Completed this morning',
+            'Membaca Buku Inspiratif': 'Read an Inspiring Book',
+            '20:00 • Nanti malam': '20:00 • Tonight',
+            'Catat Pengeluaran Hari Ini': "Record Today's Expenses",
+            'Selesai dicatat rapi': 'Recorded',
+            'Jalan Santai 30 Menit': 'Take a 30-Minute Walk',
+            '17:30 • Selesai': '17:30 • Completed',
+            'Selesaikan laporan rencana mingguan': 'Complete the weekly planning report',
+            'Beli buah & sayur segar untuk smoothie': 'Buy fresh fruit and vegetables for a smoothie',
+            'Diskusi ide proyek bersama tim': 'Discuss project ideas with the team',
+            'Refleksi syukur sebelum istirahat': 'Reflect with gratitude before bed',
+            'Tinggi': 'High',
+            'Sedang': 'Medium',
+            'Rendah': 'Low',
+            'Fokus': 'Focus',
+            'Keluarga': 'Family',
+            'Karier': 'Career',
+            'Pribadi': 'Personal',
+            'Ide Rencana Liburan & Rehat': 'Ideas for a Relaxing Getaway',
+            'Menikmati akhir pekan tanpa layar gadget, jalan pagi di taman, dan memasak hidangan sehat favorit.': 'Enjoy a screen-free weekend, take a morning walk in the park, and cook a favorite healthy meal.',
+            'Resep Smoothie Hijau Berenergi': 'Energizing Green Smoothie Recipe',
+            'Pisang beku, bayam organik, chia seeds, susu oat, dan sedikit madu alami untuk stamina pagi.': 'Frozen banana, organic spinach, chia seeds, oat milk, and a little natural honey for a morning boost.',
+            'Refleksi Sore di Nongsa Batam': 'Evening Reflection in Nongsa, Batam',
+            'Deburan ombak dan angin sore mengingatkan untuk selalu melangkah pelan namun konsisten.': 'The waves and evening breeze are a reminder to keep moving slowly and consistently.',
+            'Daftar Kebutuhan Dapur Sehat': 'Healthy Kitchen Shopping List',
+            'Alpukat, telur ayam kampung, beras merah, dada ayam fillet, dan kopi arabika lokal.': 'Avocado, free-range eggs, brown rice, chicken breast, and local Arabica coffee.',
+            'Kemarin': 'Yesterday',
+            '2 hari lalu': '2 days ago',
+            '3 hari lalu': '3 days ago',
+            '4 hari lalu': '4 days ago',
+            'Pemasukan Bulanan': 'Monthly Income',
+            'Kemarin • Masuk Rekening': 'Yesterday • Bank Deposit',
+            'Belanja Kebutuhan Rumah': 'Household Shopping',
+            'Hari ini • Supermarket': 'Today • Supermarket',
+            'Hari ini • Pemasukan': 'Today • Income',
+            'Hari ini • Pengeluaran': 'Today • Expenses',
+            'Kopi & Sarapan Sehat': 'Coffee & Healthy Breakfast',
+            'Hari ini • Kafe Tenang': 'Today • Quiet Cafe',
+            'Pengingat': 'Reminder',
+            'Bantuan Pengguna': 'User Help',
+            'Tambah kebiasaan': 'Add a habit',
+            'Cari catatan...': 'Search notes...',
+            'Filter catatan': 'Filter notes',
+            'Tambah Kenangan': 'Add a Memory',
+            'Contoh: Belanja bahan masakan': 'Example: Buy cooking ingredients',
+            'Contoh: Bersyukur & Jurnal Pagi': 'Example: Gratitude & Morning Journal',
+            'Contoh: Pagi hari • 10 Menit': 'Example: Morning • 10 minutes',
+            'Contoh: Makan Siang': 'Example: Lunch',
+            'Judul catatan...': 'Note title...',
+            'Tulis ide, resep, atau catatan kamu di sini...': 'Write your ideas, recipes, or notes here...',
+            'Kuning Hangat': 'Warm Yellow',
+            'Hijau Segar': 'Fresh Green',
+            'Langit Biru': 'Blue Sky',
+            'Semua catatan yang cocok': 'Matching notes',
+            'Tidak ada catatan yang cocok': 'No matching notes',
+            'Hapus': 'Delete',
+            'Tandai Selesai': 'Mark as Complete',
+            'Kurangi 1 Gelas': 'Remove 1 Glass',
+            'Tambah 1 Gelas': 'Add 1 Glass',
+            'Pilih bahasa': 'Select language',
+            'Bahasa Indonesia': 'Indonesian',
+            'Pengguna: Megah Pratama': 'User: Megah Pratama',
+            'Pengguna: Tamu (Privat)': 'User: Guest (Private)',
+            'Data simulasi sudah di-reset.': 'Simulation data has been reset.',
+            'Selamat datang di LifeSync!': 'Welcome to LifeSync!',
+            'Masuk dalam Mode Tamu: Data tersimpan aman di perangkat': 'Guest Mode: Your data is securely saved on this device',
+            'Reset Password': 'Reset Password',
+            'Kebiasaan baru': 'New habit',
+            'berhasil diselesaikan!': 'completed!',
+            'Selesai hari ini': 'Completed today',
+            'Belum dilakukan': 'Not done yet',
+            'Tugas': 'Tasks',
+            'Catatan Tersimpan': 'Notes Saved',
+            'Surplus': 'Surplus',
+            'Defisit': 'Deficit',
+            'Ganti nama panggilan kamu.': 'Change your display name.',
+            'Keluar Akun': 'Sign out of Account',
+            'Keluar dari akun sekarang? Data di perangkat tetap tersimpan.': 'Sign out now? Your data will remain saved on this device.',
+            'Perangkat Aktif': 'Active Devices',
+            '1. Browser Web — sedang dipakai\n2. HP Pribadi — sinkron otomatis\n\nCatatan dan jadwal otomatis tersinkron di semua perangkat.': '1. Web Browser — currently in use\n2. Personal Phone — syncs automatically\n\nNotes and schedules sync automatically across all devices.',
+            'Bantuan LifeSync': 'LifeSync Help',
+            '• Tetap jalan saat offline\n• Auto sync saat online lagi\n• Tanpa iklan, data kamu aman': '• Works offline\n• Syncs automatically when back online\n• Ad-free, with your data kept private',
+            'Mengerti': 'Got it',
+            'Ubah Profil': 'Edit Profile',
+            'Simpan': 'Save',
+            'Sinkronisasi berhasil. Data kamu sudah terbaru.': 'Sync complete. Your data is up to date.',
+            'Pengingat Damai: Minum air putih dan luangkan 5 menit untuk peregangan!': 'Gentle reminder: Drink some water and take five minutes to stretch!',
+            'Semua kebiasaan harian bisa kamu kelola dari menu Keseharian.': 'Manage all your daily habits from the Daily Life menu.',
+            'Filter catatan: tag, warna, dan urutan bisa diatur di sini.': 'Filter notes by tag, color, and sort order here.',
+            'Detail tren keuangan bisa kamu lihat di halaman Ringkasan Keuangan.': 'View detailed financial trends on the Financial Summary page.',
+            'Semua kategori pengeluaran bisa kamu atur di halaman Kategori.': 'Manage all expense categories on the Categories page.',
+            'Semua transaksi bisa kamu lihat di halaman Transaksi.': 'View all transactions on the Transactions page.',
+            'Peta jejak momen diperbesar. Semua lokasi kenanganmu tampil di sini.': 'Memory map expanded. All your saved locations are shown here.',
+            'Semua kenangan tersimpan rapi di Memento.': 'All your memories are neatly saved in Memento.',
+            'Pengingat harian aktif': 'Daily reminders enabled',
+            'Pengingat harian dinonaktifkan': 'Daily reminders disabled',
+            'Lokasi foto otomatis terdeteksi. Simpan momen lengkap dengan cerita perjalanannya.': 'Photo location detected automatically. Save the moment along with its story.',
+            'Keren! Semua target dan kebiasaan hari ini sudah beres (100%)!': "Great! Today's goals and habits are all complete (100%)!",
+            'Pagi hari • 10 Menit': 'Morning • 10 Minutes',
+            'Makan Siang': 'Lunch',
+            'Ide perjalanan': 'Travel idea',
+            'Pantai Nongsa & Resort': 'Nongsa Beach & Resort',
+            'Hamparan pasir putih dan lanskap laut yang tenang dengan pemandangan cakrawala Singapura di kejauhan.': 'White sands and a peaceful seascape with views of the Singapore skyline in the distance.',
+            'Batam Center & Alun-alun': 'Batam Center & Town Square',
+            'Pusat dinamika kota Batam, festival kuliner khas Melayu, dan Masjid Agung Raja Mahmud.': 'The heart of Batam, with Malay food festivals and the Great Mosque of Raja Mahmud.',
+            'Ikon utama Pulau Batam. Menikmati semilir angin laut dan pemandangan pulau-pulau kecil saat matahari tenggelam.': 'Batam Island’s landmark. Enjoy the sea breeze and views of small islands at sunset.',
+            'Kode verifikasi demo: 849201. Akun kamu langsung siap digunakan.': 'Demo verification code: 849201. Your account is ready to use.',
+            'Tersimpan di perangkat': 'Saved on device',
+            'Catat pengeluaran hari ini': "Record today's expenses",
+            'Lupa Password': 'Forgot Password',
+            'Kamera AI berhasil mendeteksi': 'AI camera detected',
+            'Agenda': 'Schedule',
+            'Agenda tersimpan rapi.': 'Schedule saved successfully.',
+            'Transaksi berhasil dicatat!': 'Transaction recorded!',
+            'Kebiasaan berhasil diselesaikan!': 'Habit completed!',
+            'Logo LifeSync': 'LifeSync Logo',
+            '/ 2.000 kkal': '/ 2,000 kcal',
+            'Selisih + Rp 4.250.000 (Surplus)': 'Difference + Rp 4,250,000 (Surplus)',
+            '#Ide': '#Ideas',
+            '#Rutinitas': '#Routines',
+            '#Jurnal': '#Journal',
+            'Tubuh tetap terhidrasi': 'Stay hydrated',
+            'Sangat seimbang untuk rutinitas Anda': 'Well balanced for your routine',
+            'Menyinkronkan data ke cloud...': 'Syncing data to the cloud...',
+            'Semua data tersimpan aman dan terbaru': 'All data is safely saved and up to date',
+            '65 / 90 g': '65 / 90 g',
+            '140 / 220 g': '140 / 220 g',
+            '38 / 60 g': '38 / 60 g'
+        };
+        const MOCKUP_TRANSLATIONS_REVERSE = {};
+        Object.keys(MOCKUP_TRANSLATIONS).forEach(key => {
+            if (MOCKUP_TRANSLATIONS_REVERSE[MOCKUP_TRANSLATIONS[key]] === undefined) {
+                MOCKUP_TRANSLATIONS_REVERSE[MOCKUP_TRANSLATIONS[key]] = key;
+            }
+        });
+        let mockupLanguage = 'id';
+
+        function translateMockupText(value, language) {
+            const trimmed = value.trim();
+            if (!trimmed) return value;
+            let translated = trimmed;
+            if (language === 'en') {
+                translated = MOCKUP_TRANSLATIONS[trimmed] || trimmed;
+                let match = trimmed.match(/^(\d+)% Selesai$/);
+                if (match) translated = `${match[1]}% Complete`;
+                match = trimmed.match(/^(\d+) dari (\d+) habit selesai$/);
+                if (match) translated = `${match[1]} of ${match[2]} habits completed`;
+                match = trimmed.match(/^(\d+) dari (\d+) tugas (?:tuntas|selesai)$/);
+                if (match) translated = `${match[1]} of ${match[2]} tasks completed`;
+                match = trimmed.match(/^(\d+) Transaksi$/);
+                if (match) translated = `${match[1]} Transactions`;
+                match = trimmed.match(/^Total (\d+) Transaksi$/);
+                if (match) translated = `Total ${match[1]} Transactions`;
+                match = trimmed.match(/^(\d+) \/ (\d+) gelas • (.+)$/);
+                if (match) translated = `${match[1]} / ${match[2]} glasses • ${translateMockupText(match[3], 'en').trim()}`;
+                match = trimmed.match(/^Target tercapai (\d+)% • (.+)$/);
+                if (match) translated = `${match[1]}% of goal reached • ${translateMockupText(match[2], 'en').trim()}`;
+                match = trimmed.match(/^Selisih ([+-]) (.+) \((Surplus|Defisit)\)$/);
+                if (match) translated = `Difference ${match[1]} ${match[2]} (${translateMockupText(match[3], 'en').trim()})`;
+                match = trimmed.match(/^(\d+) kkal$/);
+                if (match) translated = `${match[1]} kcal`;
+                match = trimmed.match(/^(\d+) kkal \((.+)\)$/);
+                if (match) translated = `${match[1]} kcal (${translateMockupText(match[2], 'en').trim()})`;
+                match = trimmed.match(/^(\d+) dari (\d+) Target \((\d+)%\)$/);
+                if (match) translated = `${match[1]} of ${match[2]} goals (${match[3]}%)`;
+                match = trimmed.match(/^(\d+) \/ (\d+) Tugas \((\d+)%\)$/);
+                if (match) translated = `${match[1]} / ${match[2]} tasks (${match[3]}%)`;
+                match = trimmed.match(/^(\d+) Catatan Tersimpan$/);
+                if (match) translated = `${match[1]} Notes Saved`;
+                match = trimmed.match(/^Selamat pagi, (.+) 👋$/);
+                if (match) translated = `Good morning, ${match[1]} 👋`;
+                match = trimmed.match(/^Halo, (.+) 👋$/);
+                if (match) translated = `Hello, ${match[1]} 👋`;
+                match = trimmed.match(/^Pengguna: (.+)$/);
+                if (match) translated = `User: ${match[1]}`;
+                match = trimmed.match(/^Kebiasaan "(.+)" berhasil diselesaikan!$/);
+                if (match) translated = `Habit "${match[1]}" completed!`;
+                match = trimmed.match(/^Bagus! Hidrasi bertambah: (\d+)\/(\d+) gelas\.$/);
+                if (match) translated = `Great! Hydration increased: ${match[1]}/${match[2]} glasses.`;
+                match = trimmed.match(/^Kebiasaan baru "(.+)" berhasil ditambahkan!$/);
+                if (match) translated = `New habit "${match[1]}" added successfully!`;
+                match = trimmed.match(/^Tugas "(.+)" berhasil diselesaikan!$/);
+                if (match) translated = `Task "${match[1]}" completed!`;
+                match = trimmed.match(/^Agenda "(.+)" tersimpan rapi\.$/);
+                if (match) translated = `Schedule "${match[1]}" saved successfully.`;
+                match = trimmed.match(/^Catatan "(.+)" berhasil disimpan!$/);
+                if (match) translated = `Note "${match[1]}" saved successfully!`;
+                match = trimmed.match(/^Transaksi "(.+)" berhasil dicatat!$/);
+                if (match) translated = `Transaction "${match[1]}" recorded!`;
+                match = trimmed.match(/^Kamera AI berhasil mendeteksi "(.+)" \(\+(\d+) kkal\)$/);
+                if (match) translated = `AI camera detected "${match[1]}" (+${match[2]} kcal)`;
+                match = trimmed.match(/^Nama diubah menjadi "(.+)"$/);
+                if (match) translated = `Name changed to "${match[1]}"`;
+                if (trimmed === 'Pengguna: Megah Pratama') translated = 'User: Megah Pratama';
+                if (trimmed === 'Pengguna: Tamu (Privat)') translated = 'User: Guest (Private)';
+                if (trimmed === 'Mode Tamu • Tersimpan di HP') translated = 'Guest Mode • Saved on Device';
+                if (trimmed === 'Akun Terdaftar • Tersinkron Multi-Perangkat') translated = 'Registered Account • Synced Across Devices';
+            } else {
+                translated = MOCKUP_TRANSLATIONS_REVERSE[trimmed] || trimmed;
+                let match = trimmed.match(/^(\d+)% Complete$/);
+                if (match) translated = `${match[1]}% Selesai`;
+                match = trimmed.match(/^(\d+) of (\d+) habits completed$/);
+                if (match) translated = `${match[1]} dari ${match[2]} habit selesai`;
+                match = trimmed.match(/^(\d+) of (\d+) tasks completed$/);
+                if (match) translated = `${match[1]} dari ${match[2]} tugas selesai`;
+                match = trimmed.match(/^(\d+) Transactions$/);
+                if (match) translated = `${match[1]} Transaksi`;
+                match = trimmed.match(/^Total (\d+) Transactions$/);
+                if (match) translated = `Total ${match[1]} Transaksi`;
+                match = trimmed.match(/^Difference ([+-]) (.+) \((Surplus|Deficit)\)$/);
+                if (match) translated = `Selisih ${match[1]} ${match[2]} (${translateMockupText(match[3], 'id').trim()})`;
+                match = trimmed.match(/^(\d+) kcal$/);
+                if (match) translated = `${match[1]} kkal`;
+                match = trimmed.match(/^(\d+) kcal \((.+)\)$/);
+                if (match) translated = `${match[1]} kkal (${translateMockupText(match[2], 'id').trim()})`;
+                match = trimmed.match(/^(\d+) of (\d+) goals \((\d+)%\)$/);
+                if (match) translated = `${match[1]} dari ${match[2]} Target (${match[3]}%)`;
+                match = trimmed.match(/^(\d+) \/ (\d+) tasks \((\d+)%\)$/);
+                if (match) translated = `${match[1]} / ${match[2]} Tugas (${match[3]}%)`;
+                match = trimmed.match(/^(\d+) Notes Saved$/);
+                if (match) translated = `${match[1]} Catatan Tersimpan`;
+                match = trimmed.match(/^Good morning, (.+) 👋$/);
+                if (match) translated = `Selamat pagi, ${match[1]} 👋`;
+                match = trimmed.match(/^Hello, (.+) 👋$/);
+                if (match) translated = `Halo, ${match[1]} 👋`;
+                match = trimmed.match(/^User: (.+)$/);
+                if (match) translated = `Pengguna: ${match[1]}`;
+                match = trimmed.match(/^Habit "(.+)" completed!$/);
+                if (match) translated = `Kebiasaan "${match[1]}" berhasil diselesaikan!`;
+                match = trimmed.match(/^Great! Hydration increased: (\d+)\/(\d+) glasses\.$/);
+                if (match) translated = `Bagus! Hidrasi bertambah: ${match[1]}/${match[2]} gelas.`;
+                match = trimmed.match(/^New habit "(.+)" added successfully!$/);
+                if (match) translated = `Kebiasaan baru "${match[1]}" berhasil ditambahkan!`;
+                match = trimmed.match(/^Task "(.+)" completed!$/);
+                if (match) translated = `Tugas "${match[1]}" berhasil diselesaikan!`;
+                match = trimmed.match(/^Schedule "(.+)" saved successfully\.$/);
+                if (match) translated = `Agenda "${match[1]}" tersimpan rapi.`;
+                match = trimmed.match(/^Note "(.+)" saved successfully!$/);
+                if (match) translated = `Catatan "${match[1]}" berhasil disimpan!`;
+                match = trimmed.match(/^Transaction "(.+)" recorded!$/);
+                if (match) translated = `Transaksi "${match[1]}" berhasil dicatat!`;
+                match = trimmed.match(/^AI camera detected "(.+)" \(\+(\d+) kcal\)$/);
+                if (match) translated = `Kamera AI berhasil mendeteksi "${match[1]}" (+${match[2]} kkal)`;
+                match = trimmed.match(/^Name changed to "(.+)"$/);
+                if (match) translated = `Nama diubah menjadi "${match[1]}"`;
+                if (trimmed === 'User: Megah Pratama') translated = 'Pengguna: Megah Pratama';
+                if (trimmed === 'User: Guest (Private)') translated = 'Pengguna: Tamu (Privat)';
+                if (trimmed === 'Guest Mode • Saved on Device') translated = 'Mode Tamu • Tersimpan di HP';
+                if (trimmed === 'Registered Account • Synced Across Devices') translated = 'Akun Terdaftar • Tersinkron Multi-Perangkat';
+            }
+            if (translated === trimmed) return value;
+            const leading = value.match(/^\s*/)[0];
+            const trailing = value.match(/\s*$/)[0];
+            return leading + translated + trailing;
+        }
+
+        function translateTextNode(node) {
+            const translated = translateMockupText(node.nodeValue, mockupLanguage);
+            if (translated !== node.nodeValue) node.nodeValue = translated;
+        }
+
+        function translateElementAttributes(element) {
+            ['title', 'aria-label', 'placeholder', 'alt'].forEach(attribute => {
+                if (!element.hasAttribute(attribute)) return;
+                const current = element.getAttribute(attribute);
+                const translated = translateMockupText(current, mockupLanguage);
+                if (translated !== current) element.setAttribute(attribute, translated);
+            });
+        }
+
+        function applyMockupLanguage(language) {
+            mockupLanguage = language;
+            document.documentElement.lang = language;
+            document.title = language === 'en'
+                ? 'Interactive Simulator - LifeSync: Daily Habit Tracker and Assistance'
+                : 'Simulator Interaktif - LifeSync: Daily Habit Tracker and Assistance';
+            const description = document.querySelector('meta[name="description"]');
+            if (description) {
+                description.content = language === 'en'
+                    ? 'Try LifeSync: Daily Habit Tracker and Assistance in your browser. Explore habit tracking, to-do planning, notes, personal finance, AI nutrition scanning, and travel memories.'
+                    : 'Rasakan langsung pengalaman menggunakan LifeSync: Daily Habit Tracker and Assistance di browser kamu. Uji coba pelacak kebiasaan, agenda to-do, catatan, pemantau keuangan, pemindai nutrisi AI, hingga kenangan perjalanan.';
+            }
+            document.querySelectorAll('[data-lang-option]').forEach(button => {
+                const active = button.dataset.langOption === language;
+                button.setAttribute('aria-pressed', String(active));
+                button.classList.toggle('is-active', active);
+            });
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                translateTextNode(node);
+            }
+            document.querySelectorAll('[title], [aria-label], [placeholder], img[alt]').forEach(element => {
+                translateElementAttributes(element);
+            });
+        }
+
+        document.addEventListener('click', event => {
+            const target = event.target instanceof Element ? event.target : event.target.parentElement;
+            const button = target && target.closest('[data-lang-option]');
+            if (!button) return;
+            const language = button.dataset.langOption;
+            if (language !== 'id' && language !== 'en') return;
+            try {
+                localStorage.setItem('lifesync_lang', language);
+            } catch (error) {
+                console.warn('Could not save language preference:', error);
+            }
+            applyMockupLanguage(language);
+        });
+
+        const mockupLanguageObserver = new MutationObserver(records => {
+            records.forEach(record => {
+                if (record.type === 'characterData') {
+                    translateTextNode(record.target);
+                } else if (record.type === 'childList') {
+                    record.addedNodes.forEach(addedNode => {
+                        if (addedNode.nodeType === Node.TEXT_NODE) {
+                            translateTextNode(addedNode);
+                        } else if (addedNode.nodeType === Node.ELEMENT_NODE) {
+                            const walker = document.createTreeWalker(addedNode, NodeFilter.SHOW_TEXT);
+                            let textNode;
+                            while ((textNode = walker.nextNode())) {
+                                translateTextNode(textNode);
+                            }
+                            [addedNode, ...addedNode.querySelectorAll('[title], [aria-label], [placeholder], img[alt]')].forEach(element => {
+                                translateElementAttributes(element);
+                            });
+                        }
+                    });
+                } else if (record.type === 'attributes') {
+                    translateElementAttributes(record.target);
+                }
+            });
+        });
+        mockupLanguageObserver.observe(document.body, {
+            subtree: true,
+            childList: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ['title', 'aria-label', 'placeholder', 'alt']
+        });
+        let savedMockupLanguage = 'id';
+        try {
+            savedMockupLanguage = localStorage.getItem('lifesync_lang') || 'id';
+        } catch (error) {
+            console.warn('Could not read language preference:', error);
+        }
+        applyMockupLanguage(savedMockupLanguage === 'en' ? 'en' : 'id');
+
         /* Telemetry analytics */
         function trackMockupEvent(eventName, params) {
             try {
