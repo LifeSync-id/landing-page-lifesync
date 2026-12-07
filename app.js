@@ -248,6 +248,10 @@ function initSmoothScroll() {
 
             var top = target.getBoundingClientRect().top + window.scrollY - offset - 8;
             window.scrollTo({ top: top, behavior: 'smooth' });
+
+            if (history.replaceState) {
+                history.replaceState(null, '', hash);
+            }
         });
     });
 }

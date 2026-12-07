@@ -17,8 +17,7 @@ const net = require('net');
 const ROOT = path.resolve(__dirname, '..');
 const SHOT_DIR = path.join(ROOT, 'tools', 'screenshots');
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const URL_BASE = process.env.SITE_URL || 'http://127.0.0.1:8765';
-const PAGE = URL_BASE + '/index.html';
+const DEFAULT_URL_BASE = 'http://127.0.0.1:8765';
 
 const results = [];
 function log(...args) {
@@ -53,6 +52,19 @@ function httpGetJson(url) {
                 try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
             });
         }).on('error', reject);
+    });
+}
+
+function httpGetStatus(url, timeoutMs = 1000) {
+    return new Promise((resolve, reject) => {
+        const req = http.get(url, (res) => {
+            res.resume();
+            resolve(res.statusCode);
+        });
+        req.setTimeout(timeoutMs, () => {
+            req.destroy(new Error('timeout'));
+        });
+        req.on('error', reject);
     });
 }
 
@@ -109,6 +121,42 @@ class CDP {
     }
     if (!fs.existsSync(SHOT_DIR)) fs.mkdirSync(SHOT_DIR, { recursive: true });
 
+    let urlBase = process.env.SITE_URL || DEFAULT_URL_BASE;
+    let localServer = null;
+    if (!process.env.SITE_URL) {
+        let serverReady = false;
+        try {
+            serverReady = (await httpGetStatus(`${urlBase}/index.html`)) === 200;
+        } catch (e) {
+            serverReady = false;
+        }
+
+        if (!serverReady) {
+            const serverPort = await getFreePort();
+            urlBase = `http://127.0.0.1:${serverPort}`;
+            localServer = spawn(
+                process.execPath,
+                [path.join(__dirname, 'serve.js'), String(serverPort), '127.0.0.1'],
+                { stdio: 'ignore' }
+            );
+            for (let i = 0; i < 40; i++) {
+                try {
+                    if ((await httpGetStatus(`${urlBase}/index.html`)) === 200) {
+                        serverReady = true;
+                        break;
+                    }
+                } catch (e) {
+                    await sleep(150);
+                }
+            }
+            if (!serverReady) {
+                localServer.kill();
+                throw new Error('Server lokal sementara gagal merespons');
+            }
+        }
+    }
+    const pageUrl = `${urlBase}/index.html`;
+
     const port = await getFreePort();
     const userDir = path.join(ROOT, 'tools', '.chrome-profile');
     const chrome = spawn(CHROME, [
@@ -146,7 +194,7 @@ class CDP {
         });
 
         /* Navigasi */
-        await cdp.send('Page.navigate', { url: PAGE });
+        await cdp.send('Page.navigate', { url: pageUrl });
         await sleep(4500);
 
         const consoleErrors = cdp.events
@@ -181,9 +229,9 @@ class CDP {
 
         /* Struktur DOM */
         const structure = await evalJs(`(() => {
-            const ids = ['top','pillars','fitur','offline','ai','pricing'];
+            const ids = ['top','fitur','offline','ai','pricing','kontak'];
             const missing = ids.filter(id => !document.getElementById(id));
-            const pillars = document.getElementById('pillars');
+            const fitur = document.getElementById('fitur');
             return {
                 title: document.title,
                 missing,
@@ -191,8 +239,7 @@ class CDP {
                 navLinks: document.querySelectorAll('.nav-link').length,
                 mobileLinks: document.querySelectorAll('.mobile-link').length,
                 revealTotal: document.querySelectorAll('.reveal').length,
-                revealVisible: document.querySelectorAll('.reveal.is-visible').length,
-                pillarsChildren: pillars ? pillars.querySelectorAll(':scope > div > div').length : 0,
+                featureCards: fitur ? fitur.querySelectorAll('.grid > div').length : 0,
                 heroH1: (document.querySelector('h1') || {}).textContent
                     ? document.querySelector('h1').textContent.replace(/\\s+/g,' ').trim() : null,
                 docHeight: document.documentElement.scrollHeight,
@@ -206,13 +253,11 @@ class CDP {
         log(JSON.stringify(structure, null, 2));
 
         check('Semua ID section ada', structure.missing.length === 0, structure.missing.join(','));
-        check('Section ter-render', structure.sectionCount === 5, 'jumlah=' + structure.sectionCount);
+        check('Section ter-render', structure.sectionCount === 6, 'jumlah=' + structure.sectionCount);
         check('Nav link desktop ada', structure.navLinks === 5, 'jumlah=' + structure.navLinks);
         check('Nav link mobile ada', structure.mobileLinks === 5, 'jumlah=' + structure.mobileLinks);
         check('Elemen .reveal terdaftar', structure.revealTotal > 0, 'jumlah=' + structure.revealTotal);
-        check('Reveal aktif di viewport awal', structure.revealVisible > 0,
-            'visible=' + structure.revealVisible + '/' + structure.revealTotal);
-        check('4 pilar ter-render', structure.pillarsChildren === 4, 'jumlah=' + structure.pillarsChildren);
+        check('6 kartu fitur ter-render', structure.featureCards === 6, 'jumlah=' + structure.featureCards);
         check('H1 ter-render', !!structure.heroH1, structure.heroH1);
         check('CTA download ditandai', structure.downloadLinks >= 2, 'jumlah=' + structure.downloadLinks);
         check('Tidak ada overflow horizontal (desktop)',
@@ -234,6 +279,8 @@ class CDP {
                 activeLink: active ? active.textContent.trim() : null,
                 isScrolled: navbar.classList.contains('is-scrolled'),
                 hash: location.hash,
+                revealVisible: document.querySelectorAll('.reveal.is-visible').length,
+                revealTotal: document.querySelectorAll('.reveal').length,
             };
         })()`);
         log('--- Setelah klik nav #pricing ---');
@@ -246,6 +293,8 @@ class CDP {
             'active=' + afterScroll.activeLink);
         check('Navbar state is-scrolled', afterScroll.isScrolled === true);
         check('Hash URL diperbarui', afterScroll.hash === '#pricing', 'hash=' + afterScroll.hash);
+        check('Reveal aktif saat scroll', afterScroll.revealVisible > 0,
+            'visible=' + afterScroll.revealVisible + '/' + afterScroll.revealTotal);
 
         /* Drawer mobile */
         await cdp.send('Emulation.setDeviceMetricsOverride', {
@@ -342,8 +391,8 @@ class CDP {
         }
 
         /* Halaman modul & simulator */
-        for (const p of ['nutrisi', 'keuangan', 'kalender', 'memento', 'mockup']) {
-            await cdp.send('Page.navigate', { url: `${URL_BASE}/pages/${p}.html` });
+        for (const p of ['nutrisi', 'keuangan', 'kalender', 'memento', 'fitur-todo', 'fitur-notes', 'mockup']) {
+            await cdp.send('Page.navigate', { url: `${urlBase}/pages/${p}.html` });
             await sleep(1600);
             const info = await evalJs(`(() => ({
                 title: document.title,
@@ -362,6 +411,7 @@ class CDP {
     } finally {
         if (cdp) cdp.close();
         chrome.kill();
+        if (localServer) localServer.kill();
     }
 
     fs.writeFileSync(path.join(ROOT, 'tools', 'browser-test-result.txt'), results.join('\n'), 'utf8');
