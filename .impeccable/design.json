@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T14:15:00.000Z",
+  "title": "Design System: LifeSync Landing Page",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Forest Green",
+        "canonical": "#316342",
+        "tonalRamp": ["#00210e", "#143821", "#1e5031", "#285336", "#316342", "#4a7c59", "#9dd3aa", "#ebf5ee"]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Terracotta",
+        "canonical": "#9a442d",
+        "tonalRamp": ["#3c0800", "#5b1a0a", "#742814", "#9a442d", "#c46247", "#fc9174", "#ffb4a1", "#ffdbd2"]
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Leaf Green",
+        "canonical": "#356243",
+        "tonalRamp": ["#00210e", "#163822", "#234f32", "#356243", "#4e7b5a", "#7aa887", "#a1d2ac", "#dfffe3"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Soft Sage Surface",
+        "canonical": "#f6fbf5",
+        "tonalRamp": ["#181d1a", "#2c322e", "#414942", "#717971", "#c1c9bf", "#dfe4df", "#f0f5f0", "#f6fbf5"]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Deep Charcoal",
+        "canonical": "#181d1a",
+        "tonalRamp": ["#181d1a", "#2c322e", "#414942", "#59615a", "#717971", "#9aa299", "#c1c9bf", "#edf2ed"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Headline utama hero dan judul bagian besar." },
+      "headline": { "displayName": "Headline", "purpose": "Judul section dan penanda pilar fitur." },
+      "title": { "displayName": "Title", "purpose": "Judul kartu fitur dan sub-bagian." },
+      "body": { "displayName": "Body", "purpose": "Teks penjelasan utama dan paragraf deskripsi." },
+      "label": { "displayName": "Label", "purpose": "Teks tombol, switcher bahasa, dan label antarmuka." }
+    },
+    "shadows": [
+      {
+        "name": "tactile-rest",
+        "value": "0 4px 20px -4px rgba(24, 29, 26, 0.04), 0 2px 6px -2px rgba(24, 29, 26, 0.02)",
+        "purpose": "Bayangan diam yang sangat tipis pada .mindful-card."
+      },
+      {
+        "name": "tactile-hover",
+        "value": "0 16px 36px -12px rgba(24, 29, 26, 0.08)",
+        "purpose": "Bayangan kartu saat hover disertai angkatan halus 3px."
+      },
+      {
+        "name": "primary-button-lift",
+        "value": "0 8px 22px -6px rgba(49, 99, 66, 0.35)",
+        "purpose": "Bayangan tipis bernuansa hijau pada .btn-interactive:hover."
+      },
+      {
+        "name": "ambient-drawer",
+        "value": "0 20px 40px -15px rgba(24, 29, 26, 0.08)",
+        "purpose": "Bayangan panel menu navigasi mobile."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Transisi halus untuk hover kartu dan tombol interaktif."
+      },
+      {
+        "name": "duration-card",
+        "value": "300ms",
+        "purpose": "Durasi transisi elevasi dan border kartu."
+      },
+      {
+        "name": "duration-button",
+        "value": "250ms",
+        "purpose": "Durasi transisi tombol utama dan sekunder."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA utama pada navbar, hero, dan bagian paket harga.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Lihat Paket</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 20px; border: none; border-radius: 12px; background: var(--primary, #316342); color: var(--on-primary, #ffffff); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease; } .ds-btn-primary:hover { background: var(--primary-container, #4a7c59); transform: translateY(-2px); box-shadow: 0 8px 22px -6px rgba(49, 99, 66, 0.35); } .ds-btn-primary:active { transform: translateY(0) scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid var(--primary, #316342); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Aksi sekunder seperti membuka simulasi demo mobile di browser.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Coba Demo</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(49, 99, 66, 0.3); background: rgba(49, 99, 66, 0.1); color: var(--primary, #316342); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background: rgba(49, 99, 66, 0.18); transform: translateY(-1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--primary, #316342); outline-offset: 2px; }"
+    },
+    {
+      "name": "Mindful Card",
+      "kind": "card",
+      "refersTo": "mindful-card",
+      "description": "Kartu putih berborder halus untuk pilar fitur, keunggulan offline, dan paket.",
+      "html": "<div class=\"ds-mindful-card\"><h3 class=\"ds-mindful-card-title\">Habit Tracker Mandiri</h3><p class=\"ds-mindful-card-body\">Terpisah dari daftar kerjaan supaya progres harian tetap nyaman dijalani.</p></div>",
+      "css": ".ds-mindful-card { background: var(--surface-container-lowest, #ffffff); border: 1px solid var(--outline-variant, #c1c9bf); border-radius: 16px; padding: 24px; color: var(--on-surface, #181d1a); font-family: 'Plus Jakarta Sans', sans-serif; box-shadow: 0 4px 20px -4px rgba(24, 29, 26, 0.04), 0 2px 6px -2px rgba(24, 29, 26, 0.02); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease; } .ds-mindful-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px -12px rgba(24, 29, 26, 0.08); border-color: var(--primary-container, #4a7c59); } .ds-mindful-card-title { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: var(--on-surface, #181d1a); } .ds-mindful-card-body { margin: 0; font-size: 14px; line-height: 1.5; color: var(--on-surface-variant, #414942); }"
+    },
+    {
+      "name": "Language Switcher",
+      "kind": "chip",
+      "refersTo": "nav-shell",
+      "description": "Pengalih dwibahasa ID/EN di header dengan target sentuh 44px.",
+      "html": "<div class=\"ds-lang-group\" role=\"group\" aria-label=\"Pilih bahasa\"><button type=\"button\" class=\"ds-lang-btn ds-lang-active\" aria-pressed=\"true\">ID</button><button type=\"button\" class=\"ds-lang-btn\" aria-pressed=\"false\">EN</button></div>",
+      "css": ".ds-lang-group { display: inline-flex; align-items: center; padding: 2px; border-radius: 12px; border: 1px solid rgba(193, 201, 191, 0.5); background: rgba(240, 245, 240, 0.85); } .ds-lang-btn { min-width: 44px; min-height: 44px; padding: 0 10px; border: none; border-radius: 8px; background: transparent; color: var(--on-surface-variant, #414942); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; } .ds-lang-btn:hover { color: var(--on-surface, #181d1a); background: rgba(255, 255, 255, 0.8); } .ds-lang-active { background: var(--primary, #316342); color: var(--on-primary, #ffffff); } .ds-lang-active:hover { background: var(--primary-container, #4a7c59); color: #ffffff; } .ds-lang-btn:focus-visible { outline: 2px solid var(--primary, #316342); outline-offset: 2px; }"
+    },
+    {
+      "name": "Desktop Navigation Shell",
+      "kind": "nav",
+      "refersTo": "nav-shell",
+      "description": "Wadah tautan navigasi utama di tengah header desktop.",
+      "html": "<nav class=\"ds-nav-shell\" aria-label=\"Navigasi utama\"><a href=\"#fitur\" class=\"ds-nav-link ds-nav-link-active\">Fitur</a><a href=\"#offline\" class=\"ds-nav-link\">Offline</a><a href=\"#ai\" class=\"ds-nav-link\">Bantuan AI</a><a href=\"#pricing\" class=\"ds-nav-link\">Harga</a></nav>",
+      "css": ".ds-nav-shell { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 12px; background: rgba(240, 245, 240, 0.75); border: 1px solid rgba(193, 201, 191, 0.4); font-family: 'Plus Jakarta Sans', sans-serif; } .ds-nav-link { padding: 8px 12px; border-radius: 8px; color: var(--on-surface-variant, #414942); font-size: 13px; font-weight: 600; text-decoration: none; transition: color 0.2s ease, background-color 0.2s ease; } .ds-nav-link:hover, .ds-nav-link-active { color: var(--primary, #316342); background: var(--surface-container-lowest, #ffffff); } .ds-nav-link:focus-visible { outline: 2px solid var(--primary, #316342); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "All-in-One Daily Companion",
+    "overview": "LifeSync Landing Page dirancang agar pengunjung langsung merasakan karakter LifeSync sebagai aplikasi pelacak keseharian serba-ada (all-in-one tracker) yang rapi, ramah, dan nyaman dilihat. Alih-alih tampilan SaaS gelap penuh neon atau gradient biru-ungu yang ramai, situs ini memakai latar hijau sangat muda yang adem, kartu putih bersih berbatas halus, dan susunan teks yang jelas supaya 6 fitur utama, keunggulan offline-first, dan bantuan AI yang ramah bisa langsung dipahami.\n\nPemisahan antar elemen mengandalkan lapisan warna terang yang lembut dan garis tepi tipis, bukan bayangan berat. Hijau forest memimpin tombol utama dan identitas brand, sementara aksen terracotta dipakai seperlunya saja untuk penanda penting.",
+    "keyCharacteristics": [
+      "Latar terang bernuansa hijau lembut dengan kontras teks gelap yang nyaman dibaca lama.",
+      "Kartu putih rata dan bersih dengan garis tepi halus serta respon hover ringan.",
+      "Satu keluarga font Plus Jakarta Sans yang konsisten di landing page, panel admin, dan aplikasi mobile.",
+      "Area sentuh lega (minimal 44px), fokus keyboard jelas, dan dukungan reduced-motion bawaan."
+    ],
+    "rules": [
+      {
+        "name": "The Green-First Restraint Rule",
+        "body": "Forest Green (#316342) memimpin aksi utama dan identitas; Terracotta (#9a442d) hanya dipakai seperlunya sebagai aksen pembeda, bukan warna latar penuh halaman.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Cold-Black Rule",
+        "body": "Gunakan Deep Charcoal (#181d1a) untuk teks utama dan Soft Sage Surface (#f6fbf5) untuk latar; hindari #000000 murni atau abu-abu dingin yang kaku.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Setiap angka perbandingan, harga, atau pratinjau metrik pada mockup memakai .tabular-nums (font-variant-numeric: tabular-nums) agar sejajar saat dibaca.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Surface Rule",
+        "body": "Permukaan diam mengandalkan kontras warna (#ffffff di atas #f6fbf5) dan border tipis #c1c9bf; bayangan baru menonjol saat interaksi atau menu overlay.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do gunakan token CSS :root di style.css dan palet kanonikal di tailwind-config.js (#316342, #f6fbf5, #9a442d, #181d1a).",
+      "Do pertahankan target sentuh minimal 44x44px, cursor: pointer, dan fokus terlihat jelas pada seluruh tautan dan tombol.",
+      "Do pakai bahasa Indonesia sehari-hari yang natural, ramah, dan langsung ke manfaat fitur nyata LifeSync."
+    ],
+    "donts": [
+      "Don't menambahkan eyebrow pill badge generik di atas headline H1 atau titik status berdenyut yang tidak menandai kondisi nyata.",
+      "Don't memakai gradient biru-ungu, glow berlebihan, atau mengubah semua tombol dan kartu menjadi kapsul penuh (9999px).",
+      "Don't mencantumkan angka unduhan, testimoni palsu, atau klaim sertifikasi yang belum punya bukti nyata."
+    ]
+  }
+}
