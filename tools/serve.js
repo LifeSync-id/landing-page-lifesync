@@ -10,7 +10,8 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = fs.realpathSync(path.resolve(__dirname, '..'));
+const ROOT_PREFIX = ROOT.endsWith(path.sep) ? ROOT : ROOT + path.sep;
 const PORT = Number(process.argv[2]) || Number(process.env.PORT) || 8765;
 const HOST = process.argv[3] || process.env.HOST || '127.0.0.1';
 
@@ -30,29 +31,47 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-    // Gunakan standar modern WHATWG URL API (menggantikan url.parse yang deprecated [DEP0169])
-    const parsed = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
-    let pathname = decodeURIComponent(parsed.pathname);
+    let pathname;
+    try {
+        // Gunakan standar modern WHATWG URL API (menggantikan url.parse yang deprecated [DEP0169])
+        const parsed = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
+        pathname = decodeURIComponent(parsed.pathname);
+    } catch {
+        res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('400 Bad Request');
+    }
     if (pathname === '/') pathname = '/index.html';
 
-    const filePath = path.join(ROOT, pathname);
-    // Cegah path traversal di luar ROOT
-    if (!filePath.startsWith(ROOT)) {
-        res.writeHead(403, { 'Content-Type': 'text/plain' });
+    const candidatePath = path.join(ROOT_PREFIX, pathname);
+    // Cegah path traversal di luar ROOT (termasuk partial-prefix collision)
+    if (!candidatePath.startsWith(ROOT_PREFIX)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
         return res.end('403 Forbidden');
     }
 
-    fs.readFile(filePath, (err, data) => {
-        if (err) {
-            res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-            return res.end('<h1>404 - Not Found</h1><p>' + pathname + '</p>');
+    fs.realpath(candidatePath, (realErr, canonicalPath) => {
+        if (realErr) {
+            const isMissing = realErr.code === 'ENOENT';
+            res.writeHead(isMissing ? 404 : 403, { 'Content-Type': 'text/plain; charset=utf-8' });
+            return res.end(isMissing ? '404 - Not Found' : '403 Forbidden');
         }
-        const ext = path.extname(filePath).toLowerCase();
-        res.writeHead(200, {
-            'Content-Type': MIME[ext] || 'application/octet-stream',
-            'Cache-Control': 'no-cache',
+        if (!canonicalPath.startsWith(ROOT_PREFIX)) {
+            res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+            return res.end('403 Forbidden');
+        }
+
+        fs.readFile(canonicalPath, (err, data) => {
+            if (err) {
+                res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+                return res.end('404 - Not Found');
+            }
+            const ext = path.extname(canonicalPath).toLowerCase();
+            res.writeHead(200, {
+                'Content-Type': MIME[ext] || 'application/octet-stream',
+                'Cache-Control': 'no-cache',
+            });
+            res.end(data);
         });
-        res.end(data);
     });
 });
 

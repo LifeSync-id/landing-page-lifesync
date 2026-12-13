@@ -5,13 +5,47 @@
 const fs = require('fs');
 const path = require('path');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = fs.realpathSync(path.resolve(__dirname, '..'));
+const ROOT_PREFIX = ROOT.endsWith(path.sep) ? ROOT : ROOT + path.sep;
+
+function resolveSafeHtmlPath(rawTarget) {
+    if (typeof rawTarget !== 'string' || path.isAbsolute(rawTarget)) {
+        throw new Error('Path target harus berupa path relatif di dalam proyek.');
+    }
+    const candidate = path.join(ROOT_PREFIX, rawTarget);
+    const canonical = fs.realpathSync(candidate);
+    if (!canonical.startsWith(ROOT_PREFIX)) {
+        throw new Error('Akses ditolak: path berada di luar direktori proyek.');
+    }
+    if (path.extname(canonical).toLowerCase() !== '.html') {
+        throw new Error('Akses ditolak: hanya berkas .html yang diperbolehkan.');
+    }
+    return canonical;
+}
+
 const target = process.argv[2] || 'sections/hero.html';
-const full = path.resolve(ROOT, target);
+const full = resolveSafeHtmlPath(target);
 const html = fs.readFileSync(full, 'utf8');
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
     'link', 'meta', 'param', 'source', 'track', 'wbr']);
+const ALLOWED_TAGS = new Map([
+    'a', 'abbr', 'address', 'article', 'aside', 'audio', 'b', 'blockquote',
+    'body', 'button', 'canvas', 'caption', 'cite', 'code', 'colgroup',
+    'data', 'datalist', 'dd', 'del', 'details', 'dfn', 'dialog', 'div',
+    'dl', 'dt', 'em', 'fieldset', 'figcaption', 'figure', 'footer', 'form',
+    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'header', 'hgroup', 'html',
+    'i', 'iframe', 'ins', 'kbd', 'label', 'legend', 'li', 'main', 'map',
+    'mark', 'menu', 'meter', 'nav', 'noscript', 'object', 'ol', 'optgroup',
+    'option', 'output', 'p', 'picture', 'pre', 'progress', 'q', 'rp', 'rt',
+    'ruby', 's', 'samp', 'script', 'search', 'section', 'select', 'slot',
+    'small', 'span', 'strong', 'style', 'sub', 'summary', 'sup', 'svg',
+    'table', 'tbody', 'td', 'template', 'textarea', 'tfoot', 'th', 'thead',
+    'time', 'title', 'tr', 'u', 'ul', 'var', 'video',
+    'g', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'defs',
+    'lineargradient', 'radialgradient', 'stop', 'clippath', 'mask', 'use',
+    'symbol', 'text', 'tspan',
+].map((name) => [name, name]));
 const TAG_RE = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/g;
 
 let depth = 0;
@@ -25,10 +59,11 @@ function lineOf(idx) {
 
 TAG_RE.lastIndex = 0;
 while ((m = TAG_RE.exec(html))) {
-    const tag = m[2].toLowerCase();
+    const rawTag = m[2].toLowerCase();
     const closing = m[1] === '/';
     const selfClose = m[4] === '/';
-    if (VOID.has(tag) || selfClose) continue;
+    if (VOID.has(rawTag) || selfClose) continue;
+    const tag = ALLOWED_TAGS.get(rawTag) ?? 'unknown-tag';
     if (!closing) {
         stack.push({ tag, line: lineOf(m.index) });
         depth++;
@@ -57,10 +92,11 @@ let d = 0;
 const perLine = new Array(lines.length + 1).fill(0);
 const events = [];
 while ((m = TAG_RE.exec(html))) {
-    const tag = m[2].toLowerCase();
+    const rawTag = m[2].toLowerCase();
     const closing = m[1] === '/';
     const selfClose = m[4] === '/';
-    if (VOID.has(tag) || selfClose) continue;
+    if (VOID.has(rawTag) || selfClose) continue;
+    const tag = ALLOWED_TAGS.get(rawTag) ?? 'unknown-tag';
     const ln = lineOf(m.index);
     if (closing) {
         d--;
