@@ -405,8 +405,9 @@ function initKontakForm() {
             valid = false;
         }
 
-        var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!email || !emailRegex.test(email)) {
+        var emailRegex = /^[^\s@]+@[^\s@]+$/;
+        var emailDomain = email && email.indexOf('@') > -1 ? email.split('@')[1] : '';
+        if (!email || !emailRegex.test(email) || emailDomain.indexOf('.') < 1) {
             var el = document.getElementById('error-email');
             if (el) el.classList.remove('hidden');
             valid = false;

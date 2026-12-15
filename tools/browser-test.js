@@ -114,7 +114,7 @@ class CDP {
 }
 
 /* Main */
-(async () => {
+void (async () => {
     if (!fs.existsSync(CHROME)) {
         log('SKIP  Chrome tidak ditemukan di ' + CHROME);
         process.exit(0);

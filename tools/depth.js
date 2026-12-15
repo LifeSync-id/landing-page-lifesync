@@ -46,7 +46,7 @@ const ALLOWED_TAGS = new Map([
     'lineargradient', 'radialgradient', 'stop', 'clippath', 'mask', 'use',
     'symbol', 'text', 'tspan',
 ].map((name) => [name, name]));
-const TAG_RE = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'])*?)(\/?)>/g;
+const TAG_RE = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'/]|\/(?!>))*)(\/?)>/g;
 
 let depth = 0;
 let line = 1;

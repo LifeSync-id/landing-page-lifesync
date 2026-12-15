@@ -207,7 +207,7 @@
 
         /* Material Symbols helper */
         .material-symbols-outlined {
-            font-family: 'Material Symbols Outlined';
+            font-family: 'Material Symbols Outlined', sans-serif;
             font-weight: normal;
             font-style: normal;
             font-size: 20px;
@@ -487,16 +487,16 @@
 
                                             <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3">
                                                 <div id="auth-name-group" class="hidden">
-                                                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Nama Lengkap</label>
+                                                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="auth-input-name">Nama Lengkap</label>
                                                     <input type="text" id="auth-input-name" placeholder="Nama lengkap kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] bg-white text-xs text-[#181d1a] focus:outline-none focus:border-[#316342]">
                                                 </div>
                                                 <div>
-                                                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Email</label>
+                                                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="auth-input-email">Email</label>
                                                     <input type="email" id="auth-input-email" value="megah@lifesync.id" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] bg-white text-xs text-[#181d1a] focus:outline-none focus:border-[#316342]">
                                                 </div>
                                                 <div>
                                                     <div class="flex items-center justify-between mb-1">
-                                                        <label class="text-[11px] font-bold text-[#181d1a]">Password</label>
+                                                        <label class="text-[11px] font-bold text-[#181d1a]" for="auth-input-pass">Password</label>
                                                         <button type="button" onclick="simulateForgotPassword()" class="text-[10px] text-[#316342] font-bold hover:underline">Lupa Password?</button>
                                                     </div>
                                                     <input type="password" id="auth-input-pass" value="password123" placeholder="Masukkan password akun" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] bg-white text-xs text-[#181d1a] focus:outline-none focus:border-[#316342]">
@@ -708,7 +708,7 @@
                                             <div class="space-y-2">
                                                 <div class="flex items-center gap-2">
                                                     <div class="relative flex-1">
-                                                        <input type="text" id="notes-search-input" oninput="handleNotesSearch(this.value)" placeholder="Cari catatan..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-[#dfe4df] bg-white text-xs text-[#181d1a] focus:outline-none focus:border-[#316342]">
+                                                        <input type="text" id="notes-search-input" aria-label="Cari catatan" oninput="handleNotesSearch(this.value)" placeholder="Cari catatan..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-[#dfe4df] bg-white text-xs text-[#181d1a] focus:outline-none focus:border-[#316342]">
                                                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-[10px] text-[#717971]"></i>
                                                     </div>
                                                     <button type="button" onclick="triggerNotification('Filter catatan: tag, warna, dan urutan bisa diatur di sini.')" class="flex h-8 w-9 shrink-0 items-center justify-center rounded-xl border border-[#dfe4df] bg-white text-[#414942] hover:border-[#316342] transition" title="Filter catatan">
@@ -1064,7 +1064,7 @@
                                                                 <p class="text-[9px] text-[#414942]">Pengingat kebiasaan harian</p>
                                                             </div>
                                                         </div>
-                                                        <input type="checkbox" checked onchange="triggerNotification(this.checked ? 'Pengingat harian aktif' : 'Pengingat harian dinonaktifkan')" class="accent-[#316342] h-4 w-4 rounded cursor-pointer">
+                                                        <input type="checkbox" id="pref-notif-toggle" aria-label="Pengingat kebiasaan harian" checked onchange="triggerNotification(this.checked ? 'Pengingat harian aktif' : 'Pengingat harian dinonaktifkan')" class="accent-[#316342] h-4 w-4 rounded cursor-pointer">
                                                     </div>
                                                 </div>
                                             </div>
@@ -1360,12 +1360,12 @@
             </div>
             <form onsubmit="handleAddTaskSubmit(event)" class="space-y-3">
                 <div>
-                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Apa tugas yang mau kamu kerjakan?</label>
+                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="task-input-title">Apa tugas yang mau kamu kerjakan?</label>
                     <input type="text" id="task-input-title" required placeholder="Contoh: Belanja bahan masakan" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] text-xs focus:outline-none focus:border-[#316342]">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Prioritas</label>
+                        <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="task-input-priority">Prioritas</label>
                         <select id="task-input-priority" class="w-full px-2.5 py-2.5 rounded-xl border border-[#c1c9bf] text-xs focus:outline-none focus:border-[#316342]">
                             <option value="Tinggi">Penting</option>
                             <option value="Sedang" selected>Normal</option>
@@ -1373,7 +1373,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Jam / Waktu</label>
+                        <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="task-input-time">Jam / Waktu</label>
                         <input type="time" id="task-input-time" value="14:00" class="w-full px-2 py-2.5 rounded-xl border border-[#c1c9bf] text-xs focus:outline-none focus:border-[#316342]">
                     </div>
                 </div>
@@ -1394,11 +1394,11 @@
             </div>
             <form onsubmit="handleAddHabitSubmit(event)" class="space-y-3">
                 <div>
-                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Nama Kebiasaan</label>
+                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="habit-input-title">Nama Kebiasaan</label>
                     <input type="text" id="habit-input-title" required placeholder="Contoh: Bersyukur &amp; Jurnal Pagi" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] text-xs focus:outline-none focus:border-[#316342]">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Waktu / Target</label>
+                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="habit-input-desc">Waktu / Target</label>
                     <input type="text" id="habit-input-desc" required placeholder="Contoh: Pagi hari &bull; 10 Menit" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] text-xs focus:outline-none focus:border-[#316342]">
                 </div>
                 <div class="flex gap-2 pt-2">
@@ -1418,19 +1418,19 @@
             </div>
             <form onsubmit="handleAddTxSubmit(event)" class="space-y-3">
                 <div class="grid grid-cols-2 gap-2">
-                    <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-[#c1c9bf] bg-[#ebf5ee] cursor-pointer text-xs font-bold text-[#1e5031]">
-                        <input type="radio" name="tx-type" value="income" class="accent-[#316342]"> Pemasukan
+                    <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-[#c1c9bf] bg-[#ebf5ee] cursor-pointer text-xs font-bold text-[#1e5031]" for="tx-type-income">
+                        <input id="tx-type-income" type="radio" name="tx-type" value="income" class="accent-[#316342]"> Pemasukan
                     </label>
-                    <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-[#FFEDD5] bg-[#FFF7ED] cursor-pointer text-xs font-bold text-[#F97316]">
-                        <input type="radio" name="tx-type" value="expense" checked class="accent-[#F97316]"> Pengeluaran
+                    <label class="flex items-center justify-center gap-1.5 p-2.5 rounded-xl border border-[#FFEDD5] bg-[#FFF7ED] cursor-pointer text-xs font-bold text-[#F97316]" for="tx-type-expense">
+                        <input id="tx-type-expense" type="radio" name="tx-type" value="expense" checked class="accent-[#F97316]"> Pengeluaran
                     </label>
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Catatan / Keperluan</label>
+                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="tx-input-title">Catatan / Keperluan</label>
                     <input type="text" id="tx-input-title" required placeholder="Contoh: Makan Siang" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] text-xs focus:outline-none focus:border-[#316342]">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1">Nominal (Rp)</label>
+                    <label class="block text-[11px] font-bold text-[#181d1a] mb-1" for="tx-input-amount">Nominal (Rp)</label>
                     <input type="number" id="tx-input-amount" required placeholder="65000" class="w-full px-3.5 py-2.5 rounded-xl border border-[#c1c9bf] text-xs focus:outline-none focus:border-[#316342]">
                 </div>
                 <div class="flex gap-2 pt-2">
@@ -1451,23 +1451,23 @@
                 <button type="button" onclick="closeModal('modal-note-editor')" class="text-[#414942] hover:text-[#181d1a] text-lg font-bold">&times;</button>
             </div>
             <form onsubmit="handleSaveNoteSubmit(event)" class="space-y-3">
-                <input type="text" id="note-input-title" required placeholder="Judul catatan..." class="w-full font-bold text-sm text-[#181d1a] border-b border-[#dfe4df] pb-2 focus:outline-none focus:border-[#316342]">
-                <textarea id="note-input-body" rows="4" placeholder="Tulis ide, resep, atau catatan kamu di sini..." class="w-full text-xs text-[#181d1a] resize-none focus:outline-none leading-relaxed"></textarea>
+                <input type="text" id="note-input-title" required aria-label="Judul catatan" placeholder="Judul catatan..." class="w-full font-bold text-sm text-[#181d1a] border-b border-[#dfe4df] pb-2 focus:outline-none focus:border-[#316342]">
+                <textarea id="note-input-body" rows="4" aria-label="Isi catatan" placeholder="Tulis ide, resep, atau catatan kamu di sini..." class="w-full text-xs text-[#181d1a] resize-none focus:outline-none leading-relaxed"></textarea>
 
                 <div class="flex items-center justify-between pt-2 border-t border-[#dfe4df]">
                     <div class="flex items-center gap-1.5">
                         <span class="text-[10.5px] text-[#414942] font-semibold">Kategori:</span>
-                        <select id="note-input-tag" class="text-[10px] font-bold bg-[#f0f5f0] rounded-lg px-2 py-1 border-0 focus:outline-none">
+                        <select id="note-input-tag" aria-label="Kategori catatan" class="text-[10px] font-bold bg-[#f0f5f0] rounded-lg px-2 py-1 border-0 focus:outline-none">
                             <option value="Ide">#Ide</option>
                             <option value="Rutinitas">#Rutinitas</option>
                             <option value="Jurnal">#Jurnal</option>
                         </select>
                     </div>
                     <div class="flex gap-1" id="note-color-picker">
-                        <label class="cursor-pointer" title="Kuning Hangat"><input type="radio" name="note-color" value="#FEF9C3" checked class="hidden peer"><span class="h-4 w-4 rounded-full bg-[#FEF9C3] border border-[#CA8A04] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
-                        <label class="cursor-pointer" title="Hijau Segar"><input type="radio" name="note-color" value="#ebf5ee" class="hidden peer"><span class="h-4 w-4 rounded-full bg-[#ebf5ee] border border-[#16A34A] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
-                        <label class="cursor-pointer" title="Lavender"><input type="radio" name="note-color" value="#F3E8FF" class="hidden peer"><span class="h-4 w-4 rounded-full bg-[#F3E8FF] border border-[#9333EA] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
-                        <label class="cursor-pointer" title="Langit Biru"><input type="radio" name="note-color" value="#E0F2FE" class="hidden peer"><span class="h-4 w-4 rounded-full bg-[#E0F2FE] border border-[#0284C7] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
+                        <label class="cursor-pointer" title="Kuning Hangat" for="note-color-kuning"><input id="note-color-kuning" type="radio" name="note-color" value="#FEF9C3" checked class="hidden peer"><span class="sr-only">Warna kuning hangat</span><span class="h-4 w-4 rounded-full bg-[#FEF9C3] border border-[#CA8A04] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
+                        <label class="cursor-pointer" title="Hijau Segar" for="note-color-hijau"><input id="note-color-hijau" type="radio" name="note-color" value="#ebf5ee" class="hidden peer"><span class="sr-only">Warna hijau segar</span><span class="h-4 w-4 rounded-full bg-[#ebf5ee] border border-[#16A34A] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
+                        <label class="cursor-pointer" title="Lavender" for="note-color-lavender"><input id="note-color-lavender" type="radio" name="note-color" value="#F3E8FF" class="hidden peer"><span class="sr-only">Warna lavender</span><span class="h-4 w-4 rounded-full bg-[#F3E8FF] border border-[#9333EA] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
+                        <label class="cursor-pointer" title="Langit Biru" for="note-color-biru"><input id="note-color-biru" type="radio" name="note-color" value="#E0F2FE" class="hidden peer"><span class="sr-only">Warna langit biru</span><span class="h-4 w-4 rounded-full bg-[#E0F2FE] border border-[#0284C7] block peer-checked:ring-2 peer-checked:ring-[#316342]"></span></label>
                     </div>
                 </div>
 
@@ -2130,8 +2130,8 @@
                 if (trimmed === 'Registered Account • Synced Across Devices') translated = 'Akun Terdaftar • Tersinkron Multi-Perangkat';
             }
             if (translated === trimmed) return value;
-            const leading = value.match(/^\s*/)[0];
-            const trailing = value.match(/\s*$/)[0];
+            const leading = value.slice(0, value.length - value.replace(/^\s+/, '').length);
+            const trailing = value.slice(value.replace(/\s+$/, '').length);
             return leading + translated + trailing;
         }
 
@@ -2429,7 +2429,7 @@
         /* Ambil nama fungsi pertama yang dikenal dari atribut onclick/onsubmit */
         function parseActionFromAttr(raw) {
             if (!raw) return null;
-            const calls = raw.match(/[A-Za-z_$][\w$]*(?=\s*\()/g) || [];
+            const calls = raw.replace(/\s+\(/g, '(').match(/[A-Za-z_$][\w$]*(?=\()/g) || [];
             for (let i = 0; i < calls.length; i++) {
                 if (ACTION_LABEL[calls[i]]) return ACTION_LABEL[calls[i]];
             }
@@ -3187,7 +3187,7 @@
             e.preventDefault();
             const type = document.querySelector('input[name="tx-type"]:checked').value;
             const title = document.getElementById('tx-input-title').value;
-            const amount = parseInt(document.getElementById('tx-input-amount').value, 10) || 0;
+            const amount = Number.parseInt(document.getElementById('tx-input-amount').value, 10) || 0;
 
             if (type === 'income') {
                 appState.finance.income += amount;
