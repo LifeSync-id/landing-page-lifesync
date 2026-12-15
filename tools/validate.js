@@ -28,7 +28,55 @@ const FILES = [
     'pages/mockup.html',
 ];
 
-const TAG_RE = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'/]|\/(?!>))*)(\/?)>/g;
+/**
+ * Pindai tag HTML secara linear (tanpa regex) agar tidak ada backtracking.
+ *
+ * @param {string} html
+ * @returns {Array<{index: number, closing: boolean, name: string, selfClose: boolean}>}
+ */
+function scanTags(html) {
+    const tags = [];
+    let i = 0;
+    while ((i = html.indexOf('<', i)) !== -1) {
+        let j = i + 1;
+        const first = html.charAt(j);
+        if (!isNameChar(first) && first !== '/') {
+            i++;
+            continue;
+        }
+        let closing = false;
+        if (first === '/') {
+            closing = true;
+            j++;
+        }
+        let name = '';
+        while (j < html.length && isNameChar(html.charAt(j))) {
+            name += html.charAt(j);
+            j++;
+        }
+        let quote = '';
+        while (j < html.length) {
+            const ch = html.charAt(j);
+            if (quote) {
+                if (ch === quote) quote = '';
+            } else if (ch === '"' || ch === "'") {
+                quote = ch;
+            } else if (ch === '>') {
+                break;
+            }
+            j++;
+        }
+        if (name) {
+            tags.push({ index: i, closing, name: name.toLowerCase(), selfClose: html.charAt(j - 1) === '/' });
+        }
+        i = j + 1;
+    }
+    return tags;
+}
+
+function isNameChar(ch) {
+    return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch === '-';
+}
 
 let failures = 0;
 
@@ -44,23 +92,21 @@ for (const rel of FILES) {
     const html = fs.readFileSync(full, 'utf8');
     const stack = [];
     let err = null;
-    let m;
-    TAG_RE.lastIndex = 0;
-    while ((m = TAG_RE.exec(html))) {
-        const closing = m[1] === '/';
-        const tag = m[2].toLowerCase();
-        const selfClose = m[4] === '/';
+    for (const t of scanTags(html)) {
+        const closing = t.closing;
+        const tag = t.name;
+        const selfClose = t.selfClose;
         if (VOID.has(tag) || selfClose) continue;
         if (!closing) {
-            stack.push({ tag, i: m.index });
+            stack.push({ tag, i: t.index });
         } else {
             if (!stack.length) {
-                err = `extra </${tag}> di offset ${m.index}`;
+                err = `extra </${tag}> di offset ${t.index}`;
                 break;
             }
             const top = stack.pop();
             if (top.tag !== tag) {
-                err = `mismatch: <${top.tag}> dibuka @${top.i}, ditutup </${tag}> @${m.index}`;
+                err = `mismatch: <${top.tag}> dibuka @${top.i}, ditutup </${tag}> @${t.index}`;
                 break;
             }
         }

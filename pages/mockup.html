@@ -2130,8 +2130,9 @@
                 if (trimmed === 'Registered Account • Synced Across Devices') translated = 'Akun Terdaftar • Tersinkron Multi-Perangkat';
             }
             if (translated === trimmed) return value;
-            const leading = value.slice(0, value.length - value.replace(/^\s+/, '').length);
-            const trailing = value.slice(value.replace(/\s+$/, '').length);
+            const trimmedStart = value.trimStart();
+            const leading = value.slice(0, value.length - trimmedStart.length);
+            const trailing = value.slice(value.trimEnd().length);
             return leading + translated + trailing;
         }
 
@@ -2429,7 +2430,15 @@
         /* Ambil nama fungsi pertama yang dikenal dari atribut onclick/onsubmit */
         function parseActionFromAttr(raw) {
             if (!raw) return null;
-            const calls = raw.replace(/\s+\(/g, '(').match(/[A-Za-z_$][\w$]*(?=\()/g) || [];
+            const calls = [];
+            const identRe = /[A-Za-z_$][\w$]*/g;
+            let ident;
+            while ((ident = identRe.exec(raw)) !== null) {
+                const rest = raw.slice(identRe.lastIndex);
+                if (rest.charAt(rest.length - rest.trimStart().length) === '(') {
+                    calls.push(ident[0]);
+                }
+            }
             for (let i = 0; i < calls.length; i++) {
                 if (ACTION_LABEL[calls[i]]) return ACTION_LABEL[calls[i]];
             }

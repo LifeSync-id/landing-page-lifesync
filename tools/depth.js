@@ -46,37 +46,83 @@ const ALLOWED_TAGS = new Map([
     'lineargradient', 'radialgradient', 'stop', 'clippath', 'mask', 'use',
     'symbol', 'text', 'tspan',
 ].map((name) => [name, name]));
-const TAG_RE = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:"[^"]*"|'[^']*'|[^>"'/]|\/(?!>))*)(\/?)>/g;
+/**
+ * Pindai tag HTML secara linear (tanpa regex) agar tidak ada backtracking.
+ *
+ * @param {string} html
+ * @returns {Array<{index: number, closing: boolean, name: string, selfClose: boolean}>}
+ */
+function scanTags(html) {
+    const tags = [];
+    let i = 0;
+    while ((i = html.indexOf('<', i)) !== -1) {
+        let j = i + 1;
+        const first = html.charAt(j);
+        if (!isNameChar(first) && first !== '/') {
+            i++;
+            continue;
+        }
+        let closing = false;
+        if (first === '/') {
+            closing = true;
+            j++;
+        }
+        let name = '';
+        while (j < html.length && isNameChar(html.charAt(j))) {
+            name += html.charAt(j);
+            j++;
+        }
+        let quote = '';
+        while (j < html.length) {
+            const ch = html.charAt(j);
+            if (quote) {
+                if (ch === quote) quote = '';
+            } else if (ch === '"' || ch === "'") {
+                quote = ch;
+            } else if (ch === '>') {
+                break;
+            }
+            j++;
+        }
+        if (name) {
+            tags.push({ index: i, closing, name: name.toLowerCase(), selfClose: html.charAt(j - 1) === '/' });
+        }
+        i = j + 1;
+    }
+    return tags;
+}
+
+function isNameChar(ch) {
+    return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch === '-';
+}
 
 let depth = 0;
 let line = 1;
-let m;
 const stack = [];
 
 function lineOf(idx) {
     return html.slice(0, idx).split('\n').length;
 }
 
-TAG_RE.lastIndex = 0;
-while ((m = TAG_RE.exec(html))) {
-    const rawTag = m[2].toLowerCase();
-    const closing = m[1] === '/';
-    const selfClose = m[4] === '/';
+for (const t of scanTags(html)) {
+    const rawTag = t.name;
+    const closing = t.closing;
+    const selfClose = t.selfClose;
     if (VOID.has(rawTag) || selfClose) continue;
     const tag = ALLOWED_TAGS.get(rawTag) ?? 'unknown-tag';
     if (!closing) {
-        stack.push({ tag, line: lineOf(m.index) });
+        stack.push({ tag, line: lineOf(t.index) });
         depth++;
     } else {
         const top = stack.pop();
         depth--;
         if (!top) {
-            console.log(`Line ${lineOf(m.index)}: </${tag}> tanpa pembuka`);
+            console.log(`Line ${lineOf(t.index)}: </${tag}> tanpa pembuka`);
         } else if (top.tag !== tag) {
-            console.log(`Line ${lineOf(m.index)}: </${tag}> tapi yang dibuka <${top.tag}> (line ${top.line})`);
+            console.log(`Line ${lineOf(t.index)}: </${tag}> tapi yang dibuka <${top.tag}> (line ${top.line})`);
         }
     }
-    line = lineOf(m.index);
+    line = lineOf(t.index);
 }
 
 console.log(`\nSisa tag tidak ditutup (depth ${stack.length}):`);
@@ -87,17 +133,16 @@ for (const s of stack) {
 /* Trace kedalaman tag per baris */
 console.log('\n=== Trace kedalaman (hanya baris dengan perubahan) ===');
 const lines = html.split('\n');
-TAG_RE.lastIndex = 0;
 let d = 0;
 const perLine = new Array(lines.length + 1).fill(0);
 const events = [];
-while ((m = TAG_RE.exec(html))) {
-    const rawTag = m[2].toLowerCase();
-    const closing = m[1] === '/';
-    const selfClose = m[4] === '/';
+for (const t of scanTags(html)) {
+    const rawTag = t.name;
+    const closing = t.closing;
+    const selfClose = t.selfClose;
     if (VOID.has(rawTag) || selfClose) continue;
     const tag = ALLOWED_TAGS.get(rawTag) ?? 'unknown-tag';
-    const ln = lineOf(m.index);
+    const ln = lineOf(t.index);
     if (closing) {
         d--;
         events.push({ ln, txt: `close </${tag}> -> depth ${d}` });
