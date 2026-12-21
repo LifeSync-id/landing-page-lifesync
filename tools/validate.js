@@ -27,6 +27,7 @@ const FILES = [
     'pages/fitur-todo.html',
     'pages/fitur-notes.html',
     'pages/mockup.html',
+    'pages/privasi.html',
 ];
 
 let failures = 0;
@@ -125,7 +126,7 @@ for (const rel of FILES) {
 
 /* Validasi SEO (sitemap.xml & kebijakan robots index/noindex) */
 console.log('\n=== 4. Validasi SEO & sitemap.xml ===');
-const INDEXABLE_PAGES = ['index.html', 'pages/mockup.html'];
+const INDEXABLE_PAGES = ['index.html', 'pages/mockup.html', 'pages/privasi.html'];
 const NOINDEX_PAGES = [
     'pages/nutrisi.html',
     'pages/keuangan.html',
@@ -145,6 +146,7 @@ if (!fs.existsSync(sitemapPath)) {
     const expectedLocs = [
         'https://www.lifesync.id/',
         'https://www.lifesync.id/pages/mockup.html',
+        'https://www.lifesync.id/pages/privasi.html',
     ];
     if (locs.length !== expectedLocs.length || expectedLocs.some((u) => !locs.includes(u))) {
         failures++;

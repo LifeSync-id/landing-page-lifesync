@@ -34,17 +34,21 @@ Setiap modul utama memiliki halaman HTML mandiri yang menjelaskan manfaat dan ca
 | `pages/nutrisi.html` | Pemindai Nutrisi Makanan (scan foto makanan, estimasi kalori dan makronutrisi) |
 | `pages/memento.html` | Jurnal Memento & Peta Kenangan (jurnal foto pribadi dengan titik lokasi peta) |
 
-### 3. Simulator Aplikasi Interaktif (`pages/mockup.html`)
+### 3. Kebijakan Privasi (`pages/privasi.html`)
+
+Halaman mandiri yang menjelaskan data yang diproses, penggunaan kamera/foto/lokasi, bantuan AI lewat Firebase AI Logic, lapisan enkripsi, penyedia layanan, masa simpan, serta hak pengguna. Tersedia dalam bahasa Indonesia dan Inggris, ditautkan dari footer, dan diindeks mesin pencari.
+
+### 4. Simulator Aplikasi Interaktif (`pages/mockup.html`)
 
 Halaman simulator memungkinkan pengunjung mencoba alur antarmuka aplikasi mobile LifeSync langsung di browser tanpa instalasi. Simulator mencakup 10 layar/tahapan (*Tampilan Awal*, *Kenalan Fitur*, *Login & Tamu*, *Beranda*, *Planner*, *Catatan*, *Keuangan*, *Nutrisi & AI Scan*, *Memento*, dan *Profil*), lengkap dengan panel *Rekap Hari Ini* serta tombol *Mulai Ulang* untuk mereset data simulasi.
 
-### 4. Dukungan Dwibahasa (`i18n.js`)
+### 5. Dukungan Dwibahasa (`i18n.js`)
 
-Halaman utama (`index.html`) dan keenam halaman detail fitur tersedia dalam bahasa Indonesia (`id`) sebagai bahasa bawaan dan bahasa Inggris (`en`), sedangkan halaman simulator (`pages/mockup.html`) menggunakan bahasa Indonesia. Pilihan bahasa diatur lewat tombol `ID` / `EN` atau parameter URL `?lang=id` / `?lang=en`, disimpan di `localStorage` (`lifesync_lang`), serta otomatis memperbarui atribut `<html lang>`, `<title>`, dan tag meta deskripsi serta Open Graph.
+Halaman utama (`index.html`), keenam halaman detail fitur, dan halaman kebijakan privasi (`pages/privasi.html`) tersedia dalam bahasa Indonesia (`id`) sebagai bahasa bawaan dan bahasa Inggris (`en`), sedangkan halaman simulator (`pages/mockup.html`) menggunakan bahasa Indonesia. Pilihan bahasa diatur lewat tombol `ID` / `EN` atau parameter URL `?lang=id` / `?lang=en`, disimpan di `localStorage` (`lifesync_lang`), serta otomatis memperbarui atribut `<html lang>`, `<title>`, dan tag meta deskripsi serta Open Graph.
 
-### 5. SEO, Aksesibilitas, dan Telemetri
+### 6. SEO, Aksesibilitas, dan Telemetri
 
-- Pengindeksan SEO difokuskan hanya pada dua halaman publik: halaman utama (`https://www.lifesync.id/`) dan simulator interaktif (`https://www.lifesync.id/pages/mockup.html`). Keduanya dilengkapi `<link rel="canonical">`, `meta robots` (`index, follow`), metadata Open Graph dan Twitter Card, data terstruktur JSON-LD (`Organization`, `WebSite`, `WebPage`, `SoftwareApplication`, `WebApplication`, `BreadcrumbList`), `robots.txt`, `sitemap.xml`, dan `site.webmanifest`. Keenam halaman detail fitur tetap dapat diakses pengunjung, namun ditandai `noindex, follow` (via tag meta dan `_headers`) serta dikecualikan dari `sitemap.xml`.
+- Pengindeksan SEO difokuskan pada tiga halaman publik: halaman utama (`https://www.lifesync.id/`), simulator interaktif (`https://www.lifesync.id/pages/mockup.html`), dan kebijakan privasi (`https://www.lifesync.id/pages/privasi.html`). Ketiganya dilengkapi `<link rel="canonical">`, `meta robots` (`index, follow`), metadata Open Graph dan Twitter Card, data terstruktur JSON-LD (`Organization`, `WebSite`, `WebPage`, `SoftwareApplication`, `WebApplication`, `BreadcrumbList`), `robots.txt`, `sitemap.xml`, dan `site.webmanifest`. Keenam halaman detail fitur tetap dapat diakses pengunjung, namun ditandai `noindex, follow` (via tag meta dan `_headers`) serta dikecualikan dari `sitemap.xml`.
 - Aksesibilitas mencakup skip link menuju `#main-content`, indikator fokus keyboard (`:focus-visible`), manajemen fokus dan tombol `Escape` pada drawer mobile maupun modal status rilis, serta dukungan `prefers-reduced-motion`.
 - Event interaksi dasar (klik CTA, kartu fitur, modal, visibilitas section, dan durasi baca) dikirim ke Google Analytics 4 (`gtag`) melalui `app.js`, yang juga memusatkan konfigurasi tautan unduhan aplikasi (`STORE_URL`, `ANDROID_STORE_URL`, `IOS_STORE_URL`).
 
@@ -80,6 +84,7 @@ landing-page-lifesync/
 │   ├── keuangan.html       # Halaman detail Catatan Keuangan Pribadi
 │   ├── nutrisi.html        # Halaman detail Pemindai Nutrisi Makanan
 │   ├── memento.html        # Halaman detail Jurnal Memento & Peta Kenangan
+│   ├── privasi.html        # Halaman Kebijakan Privasi (ID/EN)
 │   └── mockup.html         # Simulator interaktif aplikasi mobile (10 tahap layar)
 ├── assets/                 # Logo merek, banner Open Graph, Apple Touch Icon, dan favicon PNG
 ├── roots/                  # Direktori skrip pendukung yang ikut disalin saat build
