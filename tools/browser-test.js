@@ -391,7 +391,7 @@ void (async () => {
         }
 
         /* Halaman modul & simulator */
-        for (const p of ['nutrisi', 'keuangan', 'kalender', 'memento', 'fitur-todo', 'fitur-notes', 'mockup']) {
+        for (const p of ['nutrisi', 'keuangan', 'kalender', 'memento', 'fitur-todo', 'fitur-notes', 'terms-of-service', 'mockup']) {
             await cdp.send('Page.navigate', { url: `${urlBase}/pages/${p}.html` });
             await sleep(1600);
             const info = await evalJs(`(() => ({
@@ -404,6 +404,65 @@ void (async () => {
                 info.textLen > 50 && info.backLink && !info.overflow,
                 JSON.stringify(info));
         }
+
+        /* Halaman Terms of Service: TOC, smooth scroll, mobile, dan bahasa */
+        await cdp.send('Emulation.setDeviceMetricsOverride', {
+            width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
+        });
+        await cdp.send('Page.navigate', { url: `${urlBase}/pages/terms-of-service.html` });
+        await sleep(1800);
+
+        const terms = await evalJs(`(() => {
+            const links = [...document.querySelectorAll('.toc-link')];
+            const target = document.querySelector(links[links.length - 1].getAttribute('href'));
+            return {
+                h1: (document.querySelector('h1') || {}).textContent.trim(),
+                tocCount: links.length,
+                targetsExist: links.every((a) => !!document.querySelector(a.getAttribute('href'))),
+                smooth: getComputedStyle(document.documentElement).scrollBehavior,
+                scrollWidth: document.documentElement.scrollWidth,
+                innerWidth: window.innerWidth,
+                lastTarget: target ? target.id : null,
+            };
+        })()`);
+        log('--- Terms of Service (mobile) ---');
+        log(JSON.stringify(terms, null, 2));
+        check('TOC Terms berisi 16 tautan', terms.tocCount === 16, 'jumlah=' + terms.tocCount);
+        check('Semua target TOC Terms ada', terms.targetsExist === true);
+        check('Smooth scroll aktif di Terms', terms.smooth === 'smooth', terms.smooth);
+        check('Tidak ada overflow horizontal (Terms mobile)',
+            terms.scrollWidth <= terms.innerWidth + 2,
+            `scrollWidth=${terms.scrollWidth} innerWidth=${terms.innerWidth}`);
+
+        await evalJs(`document.querySelector('.toc-link[href="#fitur-ai"]').click()`);
+        await sleep(1400);
+        const termsScroll = await evalJs(`(() => {
+            const target = document.getElementById('fitur-ai');
+            return {
+                hash: location.hash,
+                scrollY: Math.round(window.scrollY),
+                targetTop: Math.round(target.getBoundingClientRect().top),
+            };
+        })()`);
+        log('--- TOC Terms setelah klik ---');
+        log(JSON.stringify(termsScroll, null, 2));
+        check('TOC menggulir ke bagian yang dipilih',
+            termsScroll.hash === '#fitur-ai' && termsScroll.scrollY > 0 && termsScroll.targetTop >= 0,
+            JSON.stringify(termsScroll));
+
+        await evalJs(`document.querySelector('[data-lang-option="en"]').click()`);
+        await sleep(500);
+        const termsEn = await evalJs(`(() => ({
+            lang: document.documentElement.lang,
+            h1: document.querySelector('h1').textContent.trim(),
+            tocLabel: document.querySelector('[data-i18n="page.terms.tocLabel"]').textContent.trim(),
+            htmlKeysEmpty: [...document.querySelectorAll('[data-i18n]')].filter((el) => !el.textContent.trim()).length,
+        }))()`);
+        log('--- Terms of Service (English) ---');
+        log(JSON.stringify(termsEn, null, 2));
+        check('Switcher bahasa Terms bekerja',
+            termsEn.lang === 'en' && termsEn.h1 === 'Terms of Service' && termsEn.htmlKeysEmpty === 0,
+            JSON.stringify(termsEn));
 
     } catch (err) {
         log('ERROR: ' + err.message + '\n' + (err.stack || ''));
