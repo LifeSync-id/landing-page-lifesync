@@ -10,7 +10,8 @@
     "serve": "node tools/serve.js",
     "depth": "node tools/depth.js",
     "test:browser": "node tools/browser-test.js",
-    "test": "node tools/validate.js && node tools/browser-test.js"
+    "test:claims": "node tools/claims-test.js",
+    "test": "node tools/validate.js && node tools/claims-test.js && node tools/browser-test.js"
   },
   "license": "UNLICENSED"
 }

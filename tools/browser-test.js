@@ -16,7 +16,7 @@ const net = require('net');
 
 const ROOT = path.resolve(__dirname, '..');
 const SHOT_DIR = path.join(ROOT, 'tools', 'screenshots');
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe' : '/usr/bin/chromium');
 const DEFAULT_URL_BASE = 'http://127.0.0.1:8765';
 
 const results = [];
@@ -390,6 +390,34 @@ void (async () => {
             log('screenshot -> ' + file);
         }
 
+        /* Regression: product claims must describe implemented behavior, not release promises. */
+        await cdp.send('Page.navigate', { url: `${urlBase}/index.html` });
+        await sleep(1600);
+        const claims = await evalJs(`(() => ({
+            hero: document.querySelector('[data-i18n="hero.subtitle"]').textContent,
+            photo: document.querySelector('[data-i18n="ai.card1Desc"]').textContent,
+            premium: document.querySelector('[data-i18n="pricing.subtitle"]').textContent,
+            memento: document.querySelector('[data-i18n="fitur.card6Desc"]').textContent
+        }))()`);
+        check('Klaim ID: offline, AI, foto, billing, dan Memento dibatasi sesuai implementasi',
+            /fitur inti/i.test(claims.hero) && /internet/i.test(claims.hero) &&
+            /Firebase AI Logic/.test(claims.photo) && /server LifeSync/.test(claims.photo) &&
+            /belum aktif/.test(claims.premium) && /tetap di perangkat/.test(claims.memento));
+        await evalJs(`document.querySelector('[data-lang-option="en"]').click()`);
+        await sleep(500);
+        const claimsEn = await evalJs(`(() => ({
+            hero: document.querySelector('[data-i18n="hero.subtitle"]').textContent,
+            photo: document.querySelector('[data-i18n="ai.card1Desc"]').textContent,
+            premium: document.querySelector('[data-i18n="pricing.subtitle"]').textContent,
+            memento: document.querySelector('[data-i18n="fitur.card6Desc"]').textContent,
+            lang: document.documentElement.lang
+        }))()`);
+        check('Klaim EN setara dengan ID', claimsEn.lang === 'en' &&
+            /core features/i.test(claimsEn.hero) && /internet/i.test(claimsEn.hero) &&
+            /Firebase AI Logic/.test(claimsEn.photo) && /servers/.test(claimsEn.photo) &&
+            /not active yet/.test(claimsEn.premium) && /stay on the device/.test(claimsEn.memento));
+        await evalJs(`document.querySelector('[data-lang-option="id"]').click()`);
+
         /* Halaman modul & simulator */
         for (const p of ['nutrisi', 'keuangan', 'kalender', 'memento', 'fitur-todo', 'fitur-notes', 'terms-of-service', 'mockup']) {
             await cdp.send('Page.navigate', { url: `${urlBase}/pages/${p}.html` });
@@ -404,6 +432,33 @@ void (async () => {
                 info.textLen > 50 && info.backLink && !info.overflow,
                 JSON.stringify(info));
         }
+
+        /* Simulator: Planner represents events, and sample scans have a guest guard. */
+        await evalJs(`switchPhoneTab('planner')`);
+        await sleep(200);
+        const agenda = await evalJs(`(() => ({
+            count: document.getElementById('planner-task-list').children.length,
+            hasPriority: !!document.getElementById('task-input-priority'),
+            hasTaskStatus: !!document.querySelector('.planner-filter-btn'),
+            summary: document.getElementById('planner-summary-text').textContent,
+        }))()`);
+        check('Simulator Planner menampilkan agenda, bukan prioritas/status tugas',
+            agenda.count === 4 && !agenda.hasPriority && !agenda.hasTaskStatus && /Agenda/.test(agenda.summary));
+        await evalJs(`(() => {
+            openAddTaskModal();
+            document.getElementById('task-input-title').value = 'Agenda contoh pengujian';
+            document.getElementById('task-input-category').value = 'Pribadi';
+            handleAddTaskSubmit({preventDefault(){}});
+        })()`);
+        const added = await evalJs(`document.getElementById('planner-task-list').innerText.includes('Agenda contoh pengujian')`);
+        check('Simulator dapat menambah agenda bertag', added);
+        await evalJs(`loginAsGuest(); switchPhoneTab('nutrition'); openFoodAiModal()`);
+        const guestBlocked = await evalJs(`document.getElementById('modal-food-ai').classList.contains('hidden')`);
+        check('Simulator menolak scan AI untuk mode tamu', guestBlocked);
+        await evalJs(`resetDemoData(); switchPhoneTab('nutrition'); openFoodAiModal(); applyScannedFood('Gado-gado Lontong Telur',380,16,48,12)`);
+        const sampleScan = await evalJs(`document.getElementById('stat-calories').textContent`);
+        check('Contoh hasil scan masih memperbarui ringkasan nutrisi', /1[.,]620/.test(sampleScan), sampleScan);
+        await evalJs(`resetDemoData()`);
 
         /* Halaman Terms of Service: TOC, smooth scroll, mobile, dan bahasa */
         await cdp.send('Emulation.setDeviceMetricsOverride', {

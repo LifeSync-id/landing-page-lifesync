@@ -161,7 +161,7 @@
                         <div class="mt-6 flex flex-wrap items-center gap-3 text-xs text-on-surface-variant">
                             <span class="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant/50 bg-surface-container-lowest px-3 py-2 font-semibold">
                                 <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">event_available</span>
-                                <span data-i18n="page.privacy.updated">Terakhir diperbarui 21 Desember 2026</span>
+                                <span data-i18n="page.privacy.updated">Terakhir diperbarui 25 Desember 2026</span>
                             </span>
                             <a href="mailto:partnership@lifesync.id?subject=Pertanyaan%20Privasi%20LifeSync" class="inline-flex items-center gap-1.5 min-h-[44px] px-1 font-bold text-primary hover:underline">
                                 <span data-i18n="page.privacy.contactCta">Kirim Email</span>
@@ -179,7 +179,7 @@
                             <ul class="mt-4 space-y-3 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                                 <li class="flex items-start gap-2.5">
                                     <span class="material-symbols-outlined text-primary text-base shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
-                                    <span data-i18n="page.privacy.summary1">Data harian disimpan lokal dulu, lalu disinkronkan saat kamu login.</span>
+                                    <span data-i18n="page.privacy.summary1">Data harian disimpan lokal dulu; data akun yang didukung disinkronkan saat login dan online. Foto Memento tetap lokal.</span>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <span class="material-symbols-outlined text-primary text-base shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
@@ -270,7 +270,7 @@
                                     <span data-i18n="page.privacy.s1Group1Title">Akun</span>
                                 </dt>
                                 <dd class="mt-1.5 pl-[26px] text-xs sm:text-sm text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s1Group1Body">
-                                    Nama, email, foto profil, dan status verifikasi email. Kalau kamu masuk dengan Google, kami menerima ID Google, nama, email, dan foto profil dari Google. Password disimpan sebagai hash, bukan teks asli.
+                                    Nama, email, foto profil, dan status verifikasi email. Jika diisi, tanggal lahir, jenis kelamin, serta intensitas kegiatan dipakai untuk rekomendasi target nutrisi. Saat masuk dengan Google, kami menerima ID Google, nama, email, dan foto profil. Password disimpan sebagai hash, bukan teks asli.
                                 </dd>
                             </div>
                             <div class="py-4 sm:py-5">
@@ -279,7 +279,7 @@
                                     <span data-i18n="page.privacy.s1Group2Title">Isi harianmu</span>
                                 </dt>
                                 <dd class="mt-1.5 pl-[26px] text-xs sm:text-sm text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s1Group2Body">
-                                    Catatan, folder, dan tag; kebiasaan dan progresnya; agenda beserta lokasi yang kamu tulis; transaksi dan kategori keuangan; catatan makan, foto, serta perkiraan gizinya; dan entri Memento berisi cerita, foto, suasana hati, serta titik lokasi.
+                                    Catatan, folder, tag, kebiasaan dan progres, agenda beserta lokasi, transaksi dan kategori keuangan, catatan makan dan perkiraan gizinya, serta catatan Memento termasuk cerita, suasana hati dan titik lokasi. Foto nutrisi yang diunggah disimpan privat; foto Memento dan indeks galeri disimpan di perangkat.
                                 </dd>
                             </div>
                             <div class="py-4 sm:py-5">
@@ -334,7 +334,7 @@
                                     <span data-i18n="page.privacy.s2Item1Title">Pindai makanan</span>
                                 </h3>
                                 <p class="mt-2 text-xs sm:text-sm text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s2Item1Body">
-                                    Saat kamu memotret makanan, aplikasi membuang metadata EXIF termasuk GPS, mengecilkan foto, lalu mengirimnya ke Firebase AI Logic untuk dianalisis. Kalau kamu menyimpan catatan dan arsip foto, foto terkompresi itu juga disimpan sebagai foto privat di server LifeSync.
+                                    Saat scan makanan dari kamera atau galeri, aplikasi menghapus metadata EXIF termasuk GPS, mengompresi foto, lalu mengirimnya ke Firebase AI Logic untuk dianalisis. Setelah catatan disimpan dan unggahan akun berhasil, foto dapat disimpan terenkripsi di ruang privat server LifeSync. Kebijakan server membatasi arsip sekitar 60 foto nutrisi terbaru; catatan makannya tetap tersimpan.
                                 </p>
                             </div>
                             <div class="rounded-2xl border border-outline-variant/35 bg-surface-container-low p-4 sm:p-5">
@@ -343,7 +343,7 @@
                                     <span data-i18n="page.privacy.s2Item2Title">Foto profil dan Memento</span>
                                 </h3>
                                 <p class="mt-2 text-xs sm:text-sm text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s2Item2Body">
-                                    Foto profil disimpan untuk ditampilkan di akunmu. Foto Memento disimpan bersama cerita dan titik lokasi yang kamu tambahkan.
+                                    Foto profil digunakan untuk akunmu. Dengan izin galeri, Memento dapat membaca metadata foto termasuk lokasi EXIF untuk mengelompokkan kenangan di perangkat. Foto dan path lokal tidak dikirim ke server; catatan yang disimpan, suasana hati, waktu, titik lokasi dan sidik foto untuk pencocokan dapat tersinkron saat login.
                                 </p>
                             </div>
                             <div class="rounded-2xl border border-outline-variant/35 bg-surface-container-low p-4 sm:p-5">
@@ -352,7 +352,7 @@
                                     <span data-i18n="page.privacy.s2Item3Title">Lokasi</span>
                                 </h3>
                                 <p class="mt-2 text-xs sm:text-sm text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s2Item3Body">
-                                    Titik lokasi hanya dipakai saat kamu menambahkannya ke Memento atau menulis lokasi agenda. Lokasi perkiraan dari alamat IP dipakai untuk menampilkan asal sesi login, bukan untuk melacak pergerakanmu.
+                                    Memento memakai lokasi dari metadata foto yang kamu izinkan atau titik yang kamu tambahkan; layanan peta dan geocoding perangkat dapat membantu menampilkan alamat. Lokasi yang ditulis di agenda juga disimpan. Perkiraan lokasi dari IP digunakan untuk informasi sesi login, bukan pelacakan pergerakan.
                                 </p>
                             </div>
                             <div class="rounded-2xl border border-outline-variant/35 bg-surface-container-low p-4 sm:p-5">
@@ -381,7 +381,7 @@
                         </div>
 
                         <p class="mt-5 text-sm sm:text-base text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s3Lead">
-                            AI LifeSync berjalan lewat Firebase AI Logic dengan model Gemini. AI bukan chat terpisah; ia bekerja di fitur yang kamu pakai.
+                            AI LifeSync memakai Firebase AI Logic dengan model Gemini dan memerlukan internet. Analisis makanan membutuhkan akun; ringkasan dan pengingat yang memakai personalisasi AI tergantung akses, pengaturan, dan layanan.
                         </p>
 
                         <div class="mt-6 space-y-4">
@@ -403,7 +403,7 @@
                                 <div>
                                     <h3 class="text-sm font-bold text-on-surface" data-i18n="page.privacy.s3Item2Title">Pengingat dan ringkasan</h3>
                                     <p class="mt-1 text-xs sm:text-sm text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s3Item2Body">
-                                        Kalau personalisasi AI aktif, konteks seperti nama depan, judul kebiasaan atau agenda, progres, jadwal, dan waktu pengingat dapat dikirim agar kalimat serta waktunya lebih relevan. Ringkasan lintas domain memakai angka agregat, bukan teks catatan mentah.
+                                        Saat personalisasi AI aktif, konteks yang relevan dapat dikirim: nama depan, judul kebiasaan dan agenda, jadwal, progres, waktu pengingat, lokasi agenda yang diisi, kategori pengeluaran, dan ringkasan angka keuangan serta nutrisi. Ringkasan tidak mengirim isi catatan mentah atau daftar lengkap transaksi.
                                     </p>
                                 </div>
                             </div>
@@ -414,7 +414,7 @@
                                 <div>
                                     <h3 class="text-sm font-bold text-on-surface" data-i18n="page.privacy.s3Item3Title">Kendali</h3>
                                     <p class="mt-1 text-xs sm:text-sm text-on-surface-variant leading-relaxed" data-i18n="page.privacy.s3Item3Body">
-                                        Personalisasi AI bisa dimatikan dari Pengaturan Notifikasi. Kalau dimatikan atau AI gagal, jadwal dan teks pengingat lokal tetap dipakai.
+                                        Personalisasi AI untuk ringkasan dan pengingat dapat dimatikan dari Pengaturan Notifikasi. Jika dimatikan atau gagal, ringkasan dan pengingat lokal tetap digunakan. Analisis makanan yang kamu mulai secara manual adalah fitur AI terpisah.
                                     </p>
                                 </div>
                             </div>
@@ -452,7 +452,7 @@
                         <ul class="mt-5 space-y-3 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                             <li class="flex items-start gap-2.5">
                                 <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">smartphone</span>
-                                <span data-i18n="page.privacy.s4Item1">Di perangkat: database lokal, foto privat, dan sesi disimpan terenkripsi AES-256-GCM. Kunci enkripsi lokal disimpan di Android Keystore atau iOS Keychain.</span>
+                                <span data-i18n="page.privacy.s4Item1">Di perangkat: kolom data sensitif dan foto privat yang disimpan aplikasi dienkripsi dengan AES-256-GCM. Kunci enkripsi lokal dan kredensial sesi disimpan melalui penyimpanan aman sistem operasi.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">dns</span>
@@ -500,7 +500,7 @@
                         <ul class="mt-5 space-y-3 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
                             <li class="flex items-start gap-2.5">
                                 <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">flutter_dash</span>
-                                <span data-i18n="page.privacy.s5Item1">Firebase dan Google: login Google, App Check, notifikasi push, serta Firebase AI Logic.</span>
+                                <span data-i18n="page.privacy.s5Item1">Firebase dan Google: login, App Check, notifikasi push, Firebase AI Logic, serta layanan peta.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">storage</span>
@@ -512,7 +512,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">monitoring</span>
-                                <span data-i18n="page.privacy.s5Item4">Situs web: halaman publik memakai Google Analytics untuk statistik kunjungan. Analitik ini berjalan di browser dan tidak diberi isi catatan atau jurnal aplikasi.</span>
+                                <span data-i18n="page.privacy.s5Item4">Situs web memakai Google Analytics dan dapat memakai analitik performa Cloudflare untuk statistik kunjungan, termasuk interaksi pada simulator. Simulator bukan aplikasi asli; gunakan data contoh, bukan informasi pribadi. Analitik website terpisah dari konten catatan atau jurnal di aplikasi mobile.</span>
                             </li>
                         </ul>
 
@@ -616,7 +616,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">delete_forever</span>
-                                <span data-i18n="page.privacy.s7Item5">Hapus akun dan data terkait dari Profil.</span>
+                                <span data-i18n="page.privacy.s7Item5">Hapus biodata nutrisi opsional atau hapus akun dan data terkait dari Profil.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5" aria-hidden="true">mail</span>

@@ -6,10 +6,10 @@
                 Bantuan AI di Balik Layar
             </p>
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-on-surface tracking-tight" data-i18n="ai.h2">
-                AI yang kerja langsung di tiap fitur, tanpa perlu diajak chatting.
+                AI di beberapa fitur, tanpa perlu membuka chat.
             </h2>
             <p class="text-base sm:text-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed" data-i18n="ai.subtitle">
-                Kamu nggak perlu membuka kolom chat khusus atau menjelaskan panjang lebar ke bot. Di LifeSync, AI langsung bekerja saat kamu memotret makanan atau butuh pengingat yang nyambung sama jadwalmu.
+                AI Gemini membantu memperkirakan gizi makanan serta menyusun ringkasan dan pengingat tertentu saat ada internet. Personalisasi dapat dimatikan; catatan manual dan pengingat lokal tetap tersedia.
             </p>
         </div>
 
@@ -27,7 +27,7 @@
                         Pemindai Nutrisi Lewat Foto
                     </h3>
                     <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="ai.card1Desc">
-                        Arahkan kamera ke piring makanmu. LifeSync mengenali jenis hidangan dan memperkirakan kalori serta gizinya dalam hitungan detik, tanpa menyimpan foto makananmu di server kami.
+                        Foto yang dikompresi dikirim ke Firebase AI Logic untuk perkiraan gizi. Saat hasil scan disimpan dan unggahan akun berhasil, foto dapat tersimpan terenkripsi di server LifeSync.
                     </p>
                 </div>
                 <div class="pt-4 mt-4 border-t border-outline-variant/20 flex items-center gap-1.5 text-xs text-secondary font-semibold">
@@ -42,13 +42,13 @@
                         <span class="material-symbols-outlined text-2xl" aria-hidden="true">notifications_active</span>
                     </div>
                     <span class="text-xs font-semibold text-primary uppercase tracking-wider" data-i18n="ai.card2Tag">
-                        Pengingat &bull; Premium
+                        Pengingat • AI opsional
                     </span>
                     <h3 class="text-lg font-display font-bold text-on-surface mt-2 mb-2" data-i18n="ai.card2Title">
                         Pengingat yang Peka Jadwal
                     </h3>
                     <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="ai.card2Desc">
-                        Pengguna Premium mendapat kalimat pengingat yang menyesuaikan jadwal rapat, kebiasaan yang belum dicentang, dan jam istirahatmu. Bukan pesan notifikasi yang diulang-ulang sama tiap hari.
+                        Saat akun login, internet tersedia, dan personalisasi aktif, AI dapat membuat teks pengingat sesuai konteks kebiasaan dan agenda. Jika tidak tersedia, pengingat lokal tetap digunakan.
                     </p>
                 </div>
                 <div class="pt-4 mt-4 border-t border-outline-variant/20 flex items-center gap-1.5 text-xs text-primary font-semibold">
@@ -69,7 +69,7 @@
                         Ringkasan Pola Belanja
                     </h3>
                     <p class="text-sm text-on-surface-variant leading-relaxed" data-i18n="ai.card3Desc">
-                        Membantu melihat kategori pengeluaran yang melonjak minggu ini dan merangkum kondisi arus kas bulanan biar lebih gampang ambil keputusan.
+                        Lihat ringkasan pengeluaran harian, pekanan, dan bulanan dari data keuanganmu. Ringkasan lokal tetap tersedia; AI dapat memperkaya analisis apabila akses, koneksi, dan pengaturan mengizinkan.
                     </p>
                 </div>
                 <div class="pt-4 mt-4 border-t border-outline-variant/20 flex items-center gap-1.5 text-xs text-tertiary font-semibold">
@@ -101,7 +101,7 @@
                         <div>
                             <p class="text-sm font-bold text-on-surface" data-i18n="ai.scanStep1Title">Foto Piring Makan</p>
                             <p class="text-xs text-on-surface-variant mt-0.5 leading-relaxed" data-i18n="ai.scanStep1Desc">
-                                Ambil foto sarapan, makan siang, atau camilan langsung dari kamera.
+                                Foto makanan atau pilih dari galeri. Analisis AI memerlukan akun dan internet.
                             </p>
                         </div>
                     </div>
@@ -125,7 +125,7 @@
                         <div>
                             <p class="text-sm font-bold text-on-surface" data-i18n="ai.scanStep3Title">Lihat Total Kalori &amp; Makro</p>
                             <p class="text-xs text-on-surface-variant mt-0.5 leading-relaxed" data-i18n="ai.scanStep3Desc">
-                                Kalori, protein, karbohidrat, dan lemak langsung masuk ke catatan harianmu.
+                                Tinjau hasil estimasi kalori dan makro, koreksi bila perlu, lalu simpan ke catatan harian.
                             </p>
                         </div>
                     </div>
@@ -134,7 +134,7 @@
                 <div class="pt-2">
                     <a href="#pricing" class="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-bold text-xs sm:text-sm transition-all duration-200 shadow-soft">
                         <span class="material-symbols-outlined text-base" aria-hidden="true">workspace_premium</span>
-                        <span data-i18n="ai.scanCta">Cek Paket Premium</span>
+                        <span data-i18n="ai.scanCta">Lihat Rencana Paket</span>
                     </a>
                 </div>
             </div>
@@ -161,7 +161,7 @@
                                 <span class="material-symbols-outlined text-xs" aria-hidden="true">tune</span>
                                 <span data-i18n="ai.previewInsightTag">Saran Ritme Harian</span>
                             </span>
-                            <span class="text-[11px] text-on-surface-variant font-medium" data-i18n="ai.previewInsightMode">Otomatis</span>
+                            <span class="text-[11px] text-on-surface-variant font-medium" data-i18n="ai.previewInsightMode">Contoh ringkasan</span>
                         </div>
                     </div>
 
@@ -169,7 +169,7 @@
                         <div class="flex items-center justify-between text-xs">
                             <span class="flex items-center gap-1.5 font-bold text-primary">
                                 <span class="material-symbols-outlined text-base" aria-hidden="true">notifications_active</span>
-                                <span data-i18n="ai.previewReminderTitle">Pengingat Kontekstual (Premium)</span>
+                                <span data-i18n="ai.previewReminderTitle">Contoh Pengingat Kontekstual</span>
                             </span>
                             <span class="text-[10px] font-semibold text-primary px-2 py-0.5 rounded-full bg-surface-container-lowest border border-primary/20" data-i18n="ai.previewReminderBadge">
                                 Dinamis
@@ -184,7 +184,7 @@
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
                                 <span class="material-symbols-outlined text-secondary text-base" aria-hidden="true">camera_alt</span>
-                                <span class="text-xs font-bold text-on-surface" data-i18n="ai.previewScanTitle">Hasil Scan: Salmon Bowl &amp; Nasi Merah</span>
+                                <span class="text-xs font-bold text-on-surface" data-i18n="ai.previewScanTitle">Contoh Hasil Scan: Salmon Bowl &amp; Nasi Merah</span>
                             </div>
                             <span class="text-[11px] font-semibold text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded" data-i18n="ai.previewScanBadge">
                                 Porsi Terdeteksi
@@ -193,7 +193,7 @@
                         
                         <div class="space-y-2 text-xs">
                             <div class="flex justify-between text-[11px]">
-                                <span class="text-on-surface-variant" data-i18n="ai.previewScanEnergyLabel">Energi Terdeteksi</span>
+                                <span class="text-on-surface-variant" data-i18n="ai.previewScanEnergyLabel">Estimasi Energi</span>
                                 <span class="font-mono font-bold text-on-surface" data-i18n="ai.previewScanEnergyVal">540 kkal</span>
                             </div>
                             <div class="h-2 rounded-full bg-surface-container-highest overflow-hidden flex">
